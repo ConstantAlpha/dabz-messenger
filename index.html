@@ -8,7 +8,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 /* =========================================================
-   DabzChat — full stylesheet
+   DabzChat — full stylesheet (aesthetic & unified icon system)
    ========================================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -25,6 +25,7 @@
   --online: #2ecc71;
   --gold: #f7b731;
   --danger: #eb3b5a;
+  --icon-stroke: 1.85;
 }
 
 html, body { height: 100%; }
@@ -40,6 +41,24 @@ body {
   justify-content: center;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Unified UI icon helper */
+.ui-icon {
+  width: var(--icon-size, 16px);
+  height: var(--icon-size, 16px);
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-icon--filled {
+  fill: currentColor;
+  stroke: none;
 }
 
 /* ---------- App shell ---------- */
@@ -145,7 +164,7 @@ body {
   position: absolute; bottom: 10px; left: 10px;
   background: rgba(11,13,18,.82); border: 1px solid rgba(255,255,255,.15);
   padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-  color: var(--brand-2);
+  color: var(--brand-2); display: inline-flex; align-items: center; gap: 5px;
 }
 
 /* ---------- Top bar ---------- */
@@ -183,15 +202,15 @@ body {
 
 .user-chip-wrap { display: flex; align-items: center; gap: 7px; }
 .admin-chip {
-  display: flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 12px; border-radius: 999px;
-  background: linear-gradient(135deg, rgba(247, 183, 49, .18), rgba(235, 59, 90, .14));
-  border: 1px solid rgba(247, 183, 49, .45);
+  background: linear-gradient(135deg, rgba(247, 183, 49, .16), rgba(235, 59, 90, .12));
+  border: 1px solid rgba(247, 183, 49, .42);
   color: var(--gold); font-size: 12px; font-weight: 700;
   cursor: pointer; font-family: inherit; white-space: nowrap;
   transition: .2s; flex: 0 0 auto;
 }
-.admin-chip:hover { background: linear-gradient(135deg, rgba(247,183,49,.3), rgba(235,59,90,.22)); }
+.admin-chip:hover { background: linear-gradient(135deg, rgba(247,183,49,.26), rgba(235,59,90,.2)); }
 .admin-short { display: none; }
 @media (max-width: 680px) {
   .admin-name { display: none; }
@@ -199,9 +218,10 @@ body {
 }
 
 .auth-btn-top {
+  display: inline-flex; align-items: center; gap: 5px;
   padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
   background: var(--panel-3); border: 1px solid var(--line); color: var(--text);
-  cursor: pointer; transition: .2s; white-space: nowrap;
+  cursor: pointer; font-family: inherit; transition: .2s; white-space: nowrap;
 }
 .auth-btn-top:hover { border-color: var(--brand-2); }
 
@@ -224,17 +244,19 @@ body {
   display: flex; align-items: center; justify-content: space-between;
   gap: 10px; margin-bottom: 14px;
 }
-.pane-header h2 { font-size: 18px; font-weight: 700; }
+.pane-header h2 { font-size: 18px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
 .pane-header .sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
 
 .section-title {
-  font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.1px;
   color: var(--muted); font-weight: 700; margin: 20px 0 10px;
 }
 .section-title:first-child { margin-top: 0; }
 
 /* ---------- Buttons / inputs ---------- */
 .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
   padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
   cursor: pointer; font-family: inherit; transition: .2s; white-space: nowrap;
@@ -269,7 +291,7 @@ body {
   border: 1px solid var(--line); border-radius: 18px;
   padding: 18px; margin-bottom: 8px;
 }
-.news-hero h2 { font-size: 20px; margin-bottom: 6px; }
+.news-hero h2 { font-size: 20px; margin-bottom: 6px; display: inline-flex; align-items: center; gap: 8px; }
 .news-hero p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .news-hero .controls {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
@@ -296,7 +318,7 @@ body {
   margin-bottom: 10px; border: 1px solid var(--line);
 }
 .news-tag {
-  display: inline-block; align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
   font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase;
   color: #00d2ff; background: rgba(0, 210, 255, .12);
   padding: 3px 8px; border-radius: 999px; margin-bottom: 9px;
@@ -306,7 +328,7 @@ body {
 .news-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; flex: 1; }
 .news-meta { font-size: 11px; color: var(--muted); margin-top: 11px; opacity: .85; }
 .card-social-bar {
-  display: flex; align-items: center; gap: 14px;
+  display: flex; align-items: center; gap: 16px;
   margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line);
 }
 .card-social-bar button {
@@ -344,11 +366,13 @@ body {
   display: grid; place-items: center; flex: 0 0 auto;
 }
 .lock-pill {
+  display: inline-flex; align-items: center; gap: 4px;
   font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
   background: rgba(0, 210, 255, .14); color: var(--brand-2);
   border: 1px solid rgba(0, 210, 255, .35);
 }
 .admin-mini {
+  display: inline-flex; align-items: center; gap: 3px;
   font-size: 9px; font-weight: 800; letter-spacing: .5px;
   color: var(--gold); background: rgba(247, 183, 49, .14);
   border: 1px solid rgba(247, 183, 49, .4);
@@ -378,7 +402,7 @@ body {
 }
 .group-card:hover { border-color: rgba(108, 92, 231, .55); transform: translateY(-1px); }
 .group-card .info { flex: 1; min-width: 0; }
-.group-card h3 { font-size: 14.5px; font-weight: 650; }
+.group-card h3 { font-size: 14.5px; font-weight: 650; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .group-card .members { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .group-card .last { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -408,13 +432,13 @@ body {
 .status-bubble .add-ring {
   width: 66px; height: 66px; border-radius: 50%;
   border: 2px dashed rgba(108, 92, 231, .7);
-  display: grid; place-items: center; font-size: 24px; color: var(--brand-2);
+  display: grid; place-items: center; color: var(--brand-2);
   background: rgba(108, 92, 231, .08);
 }
 
 /* ---------- Music ---------- */
 .upload-btn {
-  position: relative; overflow: hidden; display: inline-block;
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px;
   background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
   color: #fff; padding: 8px 14px; border-radius: 10px;
   font-size: 13px; font-weight: 600; cursor: pointer;
@@ -433,7 +457,8 @@ body {
 .track-cover {
   width: 44px; height: 44px; border-radius: 11px;
   background: linear-gradient(135deg, #2b3550, #1a2030);
-  display: grid; place-items: center; font-size: 19px; flex: 0 0 auto;
+  color: var(--brand-2);
+  display: grid; place-items: center; flex: 0 0 auto;
 }
 .track-info { flex: 1; min-width: 0; }
 .track-info h4 { font-size: 13.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -441,7 +466,7 @@ body {
 .track-play {
   width: 38px; height: 38px; border-radius: 50%; border: none;
   background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  color: #fff; font-size: 14px; cursor: pointer;
+  color: #fff; cursor: pointer;
   display: grid; place-items: center; flex: 0 0 auto;
   transition: transform .15s;
 }
@@ -457,7 +482,8 @@ body {
 .player-cover {
   width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto;
   background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  display: grid; place-items: center; font-size: 18px;
+  color: #fff;
+  display: grid; place-items: center;
 }
 .player-meta { flex: 1; min-width: 0; }
 .player-title { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -470,7 +496,7 @@ body {
 .player-btn {
   width: 40px; height: 40px; border-radius: 50%; border: none;
   background: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  color: #fff; font-size: 15px; cursor: pointer; flex: 0 0 auto;
+  color: #fff; cursor: pointer; flex: 0 0 auto;
   display: grid; place-items: center;
 }
 
@@ -495,7 +521,7 @@ body {
 .post-head .avatar { width: 38px; height: 38px; font-size: 13px; }
 .post-head .who { flex: 1; min-width: 0; }
 .post-head h4 { font-size: 13.5px; font-weight: 650; display: flex; align-items: center; gap: 5px; }
-.post-head .verified { color: var(--brand-2); font-size: 12px; }
+.post-head .verified { color: var(--brand-2); display: inline-flex; align-items: center; }
 .post-head .handle { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
 .post-head .follow-btn {
   font-size: 11.5px; font-weight: 700; padding: 6px 12px;
@@ -511,31 +537,42 @@ body {
 .post-actions button {
   background: none; border: none; color: var(--muted);
   font-size: 12.5px; font-weight: 600; cursor: pointer;
-  font-family: inherit; display: flex; align-items: center; gap: 5px; transition: .2s;
+  font-family: inherit; display: inline-flex; align-items: center; gap: 5px; transition: .2s;
 }
 .post-actions button:hover { color: var(--text); }
 .post-actions button.liked { color: var(--danger); }
 .post-time { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
-/* ---------- Tab bar ---------- */
+/* ---------- Tab bar (Coherent vector icons, active vs inactive) ---------- */
 .tabbar {
-  display: flex; gap: 2px; padding: 6px 5px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 3px; padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
   background: rgba(18, 21, 29, .97);
   backdrop-filter: blur(10px);
   flex: 0 0 auto;
 }
 .tab {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  background: transparent; border: none; color: var(--muted);
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: transparent; border: 1px solid transparent; color: var(--muted);
   padding: 6px 2px; border-radius: 12px; cursor: pointer;
   font-family: inherit; transition: .18s;
 }
-.tab span { font-size: 18px; line-height: 1; transition: transform .18s; }
-.tab small { font-size: 9.5px; font-weight: 700; letter-spacing: .2px; }
+.tab .tab-icon-wrap {
+  width: 22px; height: 22px; display: grid; place-items: center;
+  transition: transform .18s, color .18s;
+}
+.tab .ui-icon { --icon-size: 20px; }
+.tab .icon-solid { display: none; }
+.tab.active .icon-outline { display: none; }
+.tab.active .icon-solid { display: inline-block; }
+.tab small { font-size: 10px; font-weight: 650; letter-spacing: .2px; }
 .tab:hover { color: var(--text); }
-.tab.active { color: var(--text); background: rgba(108, 92, 231, .16); }
-.tab.active span { transform: translateY(-1px); }
+.tab.active {
+  color: var(--brand-2);
+  background: rgba(108, 92, 231, .14);
+  border-color: rgba(108, 92, 231, .28);
+}
+.tab.active .tab-icon-wrap { transform: translateY(-1px); }
 
 /* ---------- Chat overlay ---------- */
 .chat-overlay {
@@ -565,8 +602,9 @@ body {
   width: 36px; height: 36px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--panel-2);
   color: var(--text); cursor: pointer; flex: 0 0 auto;
-  display: grid; place-items: center;
+  display: grid; place-items: center; transition: .18s;
 }
+.back-btn:hover { border-color: rgba(108, 92, 231, .6); background: var(--panel-3); }
 .back-btn svg { width: 17px; height: 17px; stroke: currentColor; }
 .chat-header .info { flex: 1; min-width: 0; cursor: pointer; }
 .chat-header h2 { font-size: 15.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
@@ -583,7 +621,8 @@ body {
   width: 36px; height: 36px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--panel-2);
   color: var(--muted); display: grid; place-items: center;
-  cursor: pointer; transition: .2s; flex: 0 0 auto; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: .2s; flex: 0 0 auto; font-size: 12px; font-weight: 700;
+  font-family: inherit;
 }
 .icon-btn:hover { color: var(--text); border-color: rgba(108, 92, 231, .6); background: var(--panel-3); }
 .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; }
@@ -695,7 +734,7 @@ body {
   display: flex; flex-direction: column; overflow-y: auto;
 }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.drawer-head h3 { font-size: 17px; font-weight: 700; }
+.drawer-head h3 { font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
 .member-row {
   display: flex; align-items: center; gap: 11px; padding: 9px 10px;
   background: var(--panel-2); border: 1px solid var(--line);
@@ -734,7 +773,7 @@ body {
 .call-overlay.video-mode .call-avatar-wrap { display: none; }
 .call-controls { display: flex; gap: 18px; margin-bottom: 30px; }
 .call-btn {
-  width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 20px;
+  width: 56px; height: 56px; border-radius: 50%; border: none;
   cursor: pointer; display: grid; place-items: center; color: #fff; background: var(--panel-3);
   box-shadow: 0 8px 20px rgba(0,0,0,.3); transition: transform .15s;
 }
@@ -769,7 +808,7 @@ body {
   position: absolute; top: 16px; right: 16px; z-index: 3;
   width: 36px; height: 36px; border-radius: 50%;
   background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .25);
-  color: #fff; font-size: 18px; cursor: pointer;
+  color: #fff; font-size: 16px; cursor: pointer;
   display: grid; place-items: center;
 }
 
@@ -789,7 +828,7 @@ body {
 }
 .modal-card .avatar { margin: 0 auto 14px; }
 .modal-card h2 { font-size: 19px; margin-bottom: 5px; }
-.modal-card .role { font-size: 12.5px; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+.modal-card .role { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
 .modal-card .desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
 .modal-card .btn-primary { width: 100%; padding: 11px; font-size: 14px; }
 
@@ -867,12 +906,163 @@ body {
 @media (max-width: 480px) {
   .pane-header h2 { font-size: 16.5px; }
   .brand h1 { font-size: 16.5px; }
-  .tab small { font-size: 8.5px; }
-  .tab span { font-size: 17px; }
+  .tab small { font-size: 9px; }
+  .tab .ui-icon { --icon-size: 19px; }
 }
 </style>
 </head>
 <body>
+
+<!-- ==================== SHARED SVG ICON SPRITE ==================== -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <defs>
+    <!-- News (outline & solid) -->
+    <g id="i-news-outline">
+      <path d="M4 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+      <path d="M17 9h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>
+      <path d="M7.5 7.5h6M7.5 11.5h6M7.5 15.5h3.5"/>
+    </g>
+    <g id="i-news-solid" class="ui-icon--filled">
+      <path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-2V5a2 2 0 0 0-2-2H6Zm1.5 4h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1 0-1.5Zm0 3.5h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1 0-1.5Zm0 3.5h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1 0-1.5Z"/>
+    </g>
+
+    <!-- Chats (outline & solid) -->
+    <g id="i-chats-outline">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+    </g>
+    <g id="i-chats-solid" class="ui-icon--filled">
+      <path d="M12.5 3A8.5 8.5 0 0 0 4 11.5c0 1.35.31 2.63.87 3.77L3.1 20.4a.75.75 0 0 0 .95.95l5.13-1.77A8.5 8.5 0 1 0 12.5 3Z"/>
+    </g>
+
+    <!-- Groups (outline & solid) -->
+    <g id="i-groups-outline">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </g>
+    <g id="i-groups-solid" class="ui-icon--filled">
+      <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a6 6 0 0 1 12 0v1H2v-1Zm14.5-9a3.5 3.5 0 1 0-1.12-6.82A5.5 5.5 0 0 1 16.5 11Zm5.5 10v-1a5.5 5.5 0 0 0-4.2-5.34A6.97 6.97 0 0 1 20 20v1h2Z"/>
+    </g>
+
+    <!-- Status (outline & solid) -->
+    <g id="i-status-outline">
+      <circle cx="12" cy="12" r="9" stroke-dasharray="4.5 3.5"/>
+      <circle cx="12" cy="12" r="3"/>
+    </g>
+    <g id="i-status-solid" class="ui-icon--filled">
+      <path d="M12 3a9 9 0 0 0-8.66 6.53.75.75 0 0 0 1.44.42A7.5 7.5 0 0 1 12 4.5a.75.75 0 0 0 0-1.5Zm6.22 2.78a.75.75 0 0 0-1.06 1.06A7.47 7.47 0 0 1 19.5 12a.75.75 0 0 0 1.5 0 8.96 8.96 0 0 0-2.78-6.22ZM4.04 13.28a.75.75 0 0 0-1.46.32A9.01 9.01 0 0 0 11.25 21a.75.75 0 0 0 0-1.5 7.5 7.5 0 0 1-7.21-6.22Zm16.38 1.19a.75.75 0 0 0-1.36-.63A7.51 7.51 0 0 1 14.5 19.2a.75.75 0 0 0 .3 1.47 9.02 9.02 0 0 0 5.62-6.2ZM12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/>
+    </g>
+
+    <!-- Music (outline & solid) -->
+    <g id="i-music-outline">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </g>
+    <g id="i-music-solid" class="ui-icon--filled">
+      <path d="M21 3.75a.75.75 0 0 0-.87-.74l-12 2A.75.75 0 0 0 7.5 5.75v9.44A3.75 3.75 0 1 0 9 18.25V8.39l10.5-1.75v6.55a3.75 3.75 0 1 0 1.5 3.06V3.75Z"/>
+    </g>
+
+    <!-- Pages (outline & solid) -->
+    <g id="i-pages-outline">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="8" y1="13" x2="16" y2="13"/>
+      <line x1="8" y1="17" x2="13" y2="17"/>
+    </g>
+    <g id="i-pages-solid" class="ui-icon--filled">
+      <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5L13.5 2H6Zm7 1.5V9h5.5L13 3.5ZM8 12.25h8a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1 0-1.5Zm0 4h5a.75.75 0 0 1 0 1.5H8a.75.75 0 0 1 0-1.5Z"/>
+    </g>
+
+    <!-- Utility & Action Icons -->
+    <g id="i-lock">
+      <rect x="4" y="11" width="16" height="10" rx="2"/>
+      <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </g>
+    <g id="i-crown">
+      <path d="m3 7 4.5 5L12 5l4.5 7L21 7l-2 11H5L3 7Z"/>
+      <line x1="5" y1="20" x2="19" y2="20"/>
+    </g>
+    <g id="i-heart-outline">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/>
+    </g>
+    <g id="i-heart-solid" class="ui-icon--filled">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/>
+    </g>
+    <g id="i-comment">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </g>
+    <g id="i-refresh">
+      <path d="M21 12a9 9 0 0 0-15.5-6.36L3 8"/>
+      <polyline points="3 3 3 8 8 8"/>
+      <path d="M3 12a9 9 0 0 0 15.5 6.36L21 16"/>
+      <polyline points="21 21 21 16 16 16"/>
+    </g>
+    <g id="i-plus">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </g>
+    <g id="i-upload">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </g>
+    <g id="i-play" class="ui-icon--filled">
+      <polygon points="6 4 20 12 6 20 6 4"/>
+    </g>
+    <g id="i-pause" class="ui-icon--filled">
+      <rect x="6" y="4" width="4" height="16" rx="1"/>
+      <rect x="14" y="4" width="4" height="16" rx="1"/>
+    </g>
+    <g id="i-check">
+      <polyline points="20 6 9 17 4 12"/>
+    </g>
+    <g id="i-pin">
+      <path d="M12 21s-7-6.35-7-12a7 7 0 0 1 14 0c0 5.65-7 12-7 12Z"/>
+      <circle cx="12" cy="9" r="2.5"/>
+    </g>
+    <g id="i-globe">
+      <circle cx="12" cy="12" r="9"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/>
+    </g>
+    <g id="i-eye">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </g>
+    <g id="i-mic">
+      <rect x="9" y="2" width="6" height="11" rx="3"/>
+      <path d="M5 10a7 7 0 0 0 14 0"/>
+      <line x1="12" y1="17" x2="12" y2="22"/>
+    </g>
+    <g id="i-mic-off">
+      <line x1="2" y1="2" x2="22" y2="22"/>
+      <path d="M9 9v4a3 3 0 0 0 5.12 2.12M15 9.34V5a3 3 0 0 0-5.94-.6"/>
+      <path d="M17 16.95A7 7 0 0 1 5 10v2m14 0v2a7 7 0 0 1-.11 1.23"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+    </g>
+    <g id="i-camera">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </g>
+    <g id="i-phone-hangup">
+      <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91"/>
+      <line x1="2" y1="2" x2="22" y2="22"/>
+    </g>
+    <g id="i-fingerprint">
+      <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+      <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+      <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+      <path d="M2 12a10 10 0 0 1 18-6"/>
+      <path d="M2 16h.01"/>
+      <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+      <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+      <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+      <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+    </g>
+  </defs>
+</svg>
 
 <!-- ==================== SPLASH SCREEN ==================== -->
 <div class="splash-screen" id="splashScreen">
@@ -898,7 +1088,7 @@ body {
   <div class="landing-card">
     <div class="landing-hero-banner">
       <img src="landing.jpg" alt="DabzChat Welcome Banner" />
-      <span class="landing-hero-tag">✨ Welcome to DabzChat</span>
+      <span class="landing-hero-tag">Welcome to DabzChat</span>
     </div>
 
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
@@ -928,7 +1118,10 @@ body {
     </form>
 
     <div style="display:flex;gap:8px;margin-top:10px;">
-      <button class="btn" style="flex:1;font-size:12px;" id="landingLockSettingsBtn" type="button">🔒 Lock Settings</button>
+      <button class="btn" style="flex:1;font-size:12px;" id="landingLockSettingsBtn" type="button">
+        <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+        Lock Settings
+      </button>
       <button class="btn" style="flex:1;font-size:12px;" id="landingEnterGuestBtn" type="button">Enter App →</button>
     </div>
   </div>
@@ -949,9 +1142,12 @@ body {
       </div>
     </div>
     <div class="user-chip-wrap">
-      <button class="auth-btn-top" id="openLockSettingsBtn" type="button" title="App & Chat Lock Settings">🔒 Lock</button>
+      <button class="auth-btn-top" id="openLockSettingsBtn" type="button" title="App & Chat Lock Settings">
+        <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+        <span>Lock</span>
+      </button>
       <button class="admin-chip" id="adminChip" title="Admin profile" type="button">
-        <span>👑</span>
+        <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-crown"/></svg>
         <span class="admin-name" id="currentUserName">Constant Okoth Alpha</span>
         <span class="admin-short">Admin</span>
       </button>
@@ -965,20 +1161,32 @@ body {
     <!-- ---------- NEWS ---------- -->
     <section class="view active" id="view-news">
       <div class="news-hero">
-        <h2>📰 Latest News Feed</h2>
+        <h2>
+          <svg class="ui-icon" style="--icon-size:20px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-news-outline"/></svg>
+          Latest News Feed
+        </h2>
         <p id="newsLocation">Detecting your region…</p>
         <div class="controls">
           <label for="regionSelect">Region:</label>
           <select id="regionSelect"></select>
-          <button class="btn" style="padding:6px 11px;font-size:12px;" id="refreshNewsBtn" type="button">↻ Refresh Live News</button>
+          <button class="btn" style="padding:6px 11px;font-size:12px;" id="refreshNewsBtn" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-refresh"/></svg>
+            Refresh Live News
+          </button>
           <span id="newsApiStatus" style="font-size:11.5px;color:var(--muted);">Live API ready</span>
         </div>
       </div>
 
-      <h3 class="section-title">📍 Local News</h3>
+      <h3 class="section-title">
+        <svg class="ui-icon" style="--icon-size:14px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-pin"/></svg>
+        Local News
+      </h3>
       <div class="news-grid" id="localNews"></div>
 
-      <h3 class="section-title">🌍 International News</h3>
+      <h3 class="section-title">
+        <svg class="ui-icon" style="--icon-size:14px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
+        International News
+      </h3>
       <div class="news-grid" id="intlNews"></div>
     </section>
 
@@ -987,10 +1195,16 @@ body {
       <div class="chats-pane">
         <div class="pane-header" style="padding:16px 18px 10px;">
           <div>
-            <h2>💬 Chats</h2>
+            <h2>
+              <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-chats-outline"/></svg>
+              Chats
+            </h2>
             <div class="sub" id="chatCount"></div>
           </div>
-          <button class="btn" style="font-size:12px;padding:7px 11px;" id="quickChatLockBtn" type="button">🔒 Lock Chats</button>
+          <button class="btn" style="font-size:12px;padding:7px 11px;" id="quickChatLockBtn" type="button">
+            <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+            Lock Chats
+          </button>
         </div>
         <div class="search-wrap" style="padding:0 16px;">
           <label class="search">
@@ -1008,10 +1222,16 @@ body {
     <section class="view" id="view-groups">
       <div class="pane-header">
         <div>
-          <h2>👥 Groups</h2>
+          <h2>
+            <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-groups-outline"/></svg>
+            Groups
+          </h2>
           <div class="sub">Community conversations & member directories</div>
         </div>
-        <button class="btn btn-primary" id="createGroupBtn" type="button">+ New Group</button>
+        <button class="btn btn-primary" id="createGroupBtn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
+          New Group
+        </button>
       </div>
       <div id="groupList"></div>
     </section>
@@ -1020,10 +1240,16 @@ body {
     <section class="view" id="view-status">
       <div class="pane-header">
         <div>
-          <h2>🟢 Status Updates</h2>
+          <h2>
+            <svg class="ui-icon" style="--icon-size:18px;color:var(--online);" viewBox="0 0 24 24"><use href="#i-status-outline"/></svg>
+            Status Updates
+          </h2>
           <div class="sub">Share moments, like & comment</div>
         </div>
-        <button class="btn btn-primary" id="addStatusBtn" type="button">+ Add Status</button>
+        <button class="btn btn-primary" id="addStatusBtn" type="button">
+          <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
+          Add Status
+        </button>
       </div>
 
       <div class="status-row" id="statusRow"></div>
@@ -1036,11 +1262,15 @@ body {
     <section class="view" id="view-music">
       <div class="pane-header">
         <div>
-          <h2>🎵 Music</h2>
+          <h2>
+            <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-music-outline"/></svg>
+            Music
+          </h2>
           <div class="sub">Upload and play your tracks</div>
         </div>
         <label class="upload-btn">
-          ⬆ Upload
+          <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-upload"/></svg>
+          Upload
           <input type="file" accept="audio/*" id="musicUpload" hidden multiple />
         </label>
       </div>
@@ -1048,7 +1278,9 @@ body {
       <div id="trackList"></div>
 
       <div class="player" id="player">
-        <div class="player-cover">🎵</div>
+        <div class="player-cover">
+          <svg class="ui-icon" style="--icon-size:20px;" viewBox="0 0 24 24"><use href="#i-music-solid"/></svg>
+        </div>
         <div class="player-meta">
           <div class="player-title" id="playerTitle">—</div>
           <div class="player-artist" id="playerArtist">—</div>
@@ -1056,7 +1288,9 @@ body {
             <div class="player-fill" id="playerFill"></div>
           </div>
         </div>
-        <button class="player-btn" id="playerToggle" type="button">▶</button>
+        <button class="player-btn" id="playerToggle" type="button" aria-label="Play or pause">
+          <svg class="ui-icon" style="--icon-size:16px;" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+        </button>
       </div>
       <audio id="audioEl" preload="metadata"></audio>
     </section>
@@ -1065,7 +1299,10 @@ body {
     <section class="view" id="view-pages">
       <div class="pane-header">
         <div>
-          <h2>📄 Pages</h2>
+          <h2>
+            <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-pages-outline"/></svg>
+            Pages
+          </h2>
           <div class="sub">Follow people, like posts & comment</div>
         </div>
       </div>
@@ -1079,12 +1316,48 @@ body {
 
   <!-- ==================== TAB BAR ==================== -->
   <nav class="tabbar" id="tabbar">
-    <button class="tab active" data-view="news" type="button"><span>📰</span><small>News</small></button>
-    <button class="tab" data-view="chats" type="button"><span>💬</span><small>Chats</small></button>
-    <button class="tab" data-view="groups" type="button"><span>👥</span><small>Groups</small></button>
-    <button class="tab" data-view="status" type="button"><span>🟢</span><small>Status</small></button>
-    <button class="tab" data-view="music" type="button"><span>🎵</span><small>Music</small></button>
-    <button class="tab" data-view="pages" type="button"><span>📄</span><small>Pages</small></button>
+    <button class="tab active" data-view="news" type="button">
+      <span class="tab-icon-wrap">
+        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-news-outline"/></svg>
+        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-news-solid"/></svg>
+      </span>
+      <small>News</small>
+    </button>
+    <button class="tab" data-view="chats" type="button">
+      <span class="tab-icon-wrap">
+        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-chats-outline"/></svg>
+        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-chats-solid"/></svg>
+      </span>
+      <small>Chats</small>
+    </button>
+    <button class="tab" data-view="groups" type="button">
+      <span class="tab-icon-wrap">
+        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-groups-outline"/></svg>
+        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-groups-solid"/></svg>
+      </span>
+      <small>Groups</small>
+    </button>
+    <button class="tab" data-view="status" type="button">
+      <span class="tab-icon-wrap">
+        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-status-outline"/></svg>
+        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-status-solid"/></svg>
+      </span>
+      <small>Status</small>
+    </button>
+    <button class="tab" data-view="music" type="button">
+      <span class="tab-icon-wrap">
+        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-music-outline"/></svg>
+        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-music-solid"/></svg>
+      </span>
+      <small>Music</small>
+    </button>
+    <button class="tab" data-view="pages" type="button">
+      <span class="tab-icon-wrap">
+        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-pages-outline"/></svg>
+        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-pages-solid"/></svg>
+      </span>
+      <small>Pages</small>
+    </button>
   </nav>
 </div>
 
@@ -1119,12 +1392,13 @@ body {
     <div class="field">
       <textarea id="chatInput" rows="1" placeholder="Type a message…" maxlength="1000"></textarea>
       <button class="icon-btn" id="viewOnceBtn" title="Send View-Once Image or Video" aria-label="Send View-Once Media"
-              style="width:36px;height:34px;border:none;background:transparent;color:var(--brand-2);">
-        👁️1
+              style="width:42px;height:34px;border:none;background:transparent;color:var(--brand-2);gap:2px;" type="button">
+        <svg class="ui-icon" style="--icon-size:16px;" viewBox="0 0 24 24"><use href="#i-eye"/></svg>
+        <span style="font-size:10px;font-weight:800;">1</span>
       </button>
       <input type="file" id="viewOnceFileInput" accept="image/*,video/*" hidden />
       <button class="icon-btn" id="emojiBtn" title="Emoji" aria-label="Emoji"
-              style="width:34px;height:34px;border:none;background:transparent;">
+              style="width:34px;height:34px;border:none;background:transparent;" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/>
           <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
@@ -1143,7 +1417,10 @@ body {
 <!-- ==================== VIEW-ONCE MEDIA VIEWER ==================== -->
 <div class="modal" id="viewOnceModal">
   <div class="modal-card" style="max-width:480px;">
-    <h2 id="viewOnceTitle">👁️ View Once Media</h2>
+    <h2 id="viewOnceTitle" style="display:inline-flex;align-items:center;gap:7px;">
+      <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-eye"/></svg>
+      View Once Media
+    </h2>
     <p class="desc" id="viewOnceSubtitle" style="margin-bottom:14px;">This media disappears after closing.</p>
     <div id="viewOnceMediaBox" style="margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;"></div>
     <button class="btn btn-primary" id="closeViewOnceBtn" type="button">Close & Destroy</button>
@@ -1154,8 +1431,11 @@ body {
 <div class="drawer" id="commentsDrawer">
   <div class="drawer-card">
     <div class="drawer-head">
-      <h3 id="commentsDrawerTitle">💬 Comments</h3>
-      <button class="back-btn" id="closeCommentsDrawer" type="button">✕</button>
+      <h3 id="commentsDrawerTitle">
+        <svg class="ui-icon" style="--icon-size:17px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-comment"/></svg>
+        <span>Comments</span>
+      </h3>
+      <button class="back-btn" id="closeCommentsDrawer" type="button" aria-label="Close comments">✕</button>
     </div>
     <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="commentsTargetPreview"></p>
     <div id="commentsList" style="flex:1;overflow-y:auto;margin-bottom:12px;"></div>
@@ -1171,16 +1451,19 @@ body {
 <div class="modal" id="lockSettingsModal">
   <div class="modal-card" style="text-align:left;max-width:450px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h2 style="font-size:18px;">🔐 Lock & Biometric Settings</h2>
-      <button class="back-btn" id="closeLockSettingsBtn" type="button">✕</button>
+      <h2 style="font-size:18px;display:inline-flex;align-items:center;gap:7px;">
+        <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+        Lock & Biometric Settings
+      </h2>
+      <button class="back-btn" id="closeLockSettingsBtn" type="button" aria-label="Close lock settings">✕</button>
     </div>
 
     <form class="auth-form" id="lockSettingsForm">
       <label style="font-size:11.5px;color:var(--muted);font-weight:700;">Unlock Method</label>
       <select id="lockMethodSelect">
-        <option value="passcode">🔢 Passcode (PIN)</option>
-        <option value="pattern">⠿ Pattern Lock (3×3)</option>
-        <option value="fingerprint">👆 Fingerprint / Biometric</option>
+        <option value="passcode">Passcode (PIN)</option>
+        <option value="pattern">Pattern Lock (3×3)</option>
+        <option value="fingerprint">Fingerprint / Biometric</option>
       </select>
 
       <div id="passcodeConfigBox">
@@ -1195,8 +1478,9 @@ body {
       </div>
 
       <div id="fingerprintConfigBox" style="display:none;margin-bottom:12px;">
-        <p style="font-size:12.5px;color:var(--muted);background:var(--panel-2);padding:10px 12px;border-radius:12px;border:1px solid var(--line);">
-          👆 Uses device biometric prompt when available (or simulated fingerprint scan in browsers without hardware biometrics).
+        <p style="font-size:12.5px;color:var(--muted);background:var(--panel-2);padding:10px 12px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;gap:8px;">
+          <svg class="ui-icon" style="--icon-size:18px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-fingerprint"/></svg>
+          <span>Uses device biometric prompt when available (or simulated fingerprint scan in browsers without hardware biometrics).</span>
         </p>
       </div>
 
@@ -1212,7 +1496,10 @@ body {
 
       <div style="display:flex;gap:8px;">
         <button type="submit" class="btn btn-primary" style="flex:1;">Save Lock Rules</button>
-        <button type="button" class="btn" id="lockNowBtn">🔒 Lock Now</button>
+        <button type="button" class="btn" id="lockNowBtn">
+          <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+          Lock Now
+        </button>
       </div>
     </form>
   </div>
@@ -1221,7 +1508,9 @@ body {
 <!-- ==================== UNLOCK PROMPT MODAL ==================== -->
 <div class="modal" id="unlockPromptModal" style="z-index:850;">
   <div class="modal-card" style="max-width:390px;">
-    <div style="font-size:36px;margin-bottom:8px;" id="unlockIcon">🔐</div>
+    <div style="margin:0 auto 10px;width:48px;height:48px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand-2);" id="unlockIcon">
+      <svg class="ui-icon" style="--icon-size:24px;" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
+    </div>
     <h2 id="unlockTitle">Locked</h2>
     <p class="desc" id="unlockDesc" style="margin-bottom:14px;">Enter your credentials to unlock.</p>
 
@@ -1240,8 +1529,9 @@ body {
     </div>
 
     <div id="unlockFingerprintArea" style="display:none;">
-      <button class="btn btn-primary" id="triggerFingerprintBtn" type="button" style="padding:14px;font-size:15px;">
-        👆 Scan Fingerprint to Unlock
+      <button class="btn btn-primary" id="triggerFingerprintBtn" type="button" style="padding:14px;font-size:14px;">
+        <svg class="ui-icon" style="--icon-size:18px;" viewBox="0 0 24 24"><use href="#i-fingerprint"/></svg>
+        Scan Fingerprint to Unlock
       </button>
     </div>
 
@@ -1266,13 +1556,19 @@ body {
 
   <div class="video-preview" id="videoPreview">
     <div style="position:absolute; bottom:12px; left:12px; background:rgba(0,0,0,0.6); padding:4px 10px; border-radius:8px; font-size:11px;">Camera Active (Simulated)</div>
-    <span style="font-size:42px;">📹</span>
+    <svg class="ui-icon" style="--icon-size:40px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-camera"/></svg>
   </div>
 
   <div class="call-controls">
-    <button class="call-btn" id="muteBtn" title="Mute Mic" type="button">🎤</button>
-    <button class="call-btn end" id="endCallBtn" title="End Call" type="button">📞</button>
-    <button class="call-btn" id="camBtn" title="Toggle Camera" type="button">📷</button>
+    <button class="call-btn" id="muteBtn" title="Mute Mic" aria-label="Mute Mic" type="button">
+      <svg class="ui-icon" style="--icon-size:20px;" viewBox="0 0 24 24"><use href="#i-mic"/></svg>
+    </button>
+    <button class="call-btn end" id="endCallBtn" title="End Call" aria-label="End Call" type="button">
+      <svg class="ui-icon" style="--icon-size:20px;" viewBox="0 0 24 24"><use href="#i-phone-hangup"/></svg>
+    </button>
+    <button class="call-btn" id="camBtn" title="Toggle Camera" aria-label="Toggle Camera" type="button">
+      <svg class="ui-icon" style="--icon-size:20px;" viewBox="0 0 24 24"><use href="#i-camera"/></svg>
+    </button>
   </div>
 </div>
 
@@ -1281,7 +1577,7 @@ body {
   <div class="drawer-card">
     <div class="drawer-head">
       <h3 id="drawerGroupName">Group Members</h3>
-      <button class="back-btn" id="closeDrawer" type="button">✕</button>
+      <button class="back-btn" id="closeDrawer" type="button" aria-label="Close members">✕</button>
     </div>
     <p style="font-size:12px; color:var(--muted); margin-bottom:14px;" id="drawerGroupSub">Members in this community</p>
     <div id="drawerMemberList" style="flex:1; overflow-y:auto;"></div>
@@ -1308,7 +1604,10 @@ body {
   <div class="modal-card">
     <div class="avatar" style="width:84px;height:84px;font-size:28px;background:linear-gradient(135deg,#f7b731,#eb3b5a);" id="modalAvatar">CA</div>
     <h2 id="modalName">Constant Okoth Alpha</h2>
-    <p class="role" id="modalRole">👑 Administrator · DabzChat</p>
+    <p class="role" id="modalRole">
+      <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-crown"/></svg>
+      <span>Administrator · DabzChat</span>
+    </p>
     <p class="desc" id="modalDesc">
       Founder and lead administrator of DabzChat. Managing chats, groups,
       status updates, music, pages and the news feed — keeping the community
@@ -1325,9 +1624,8 @@ body {
 (function () {
   'use strict';
 
-  // Configure your API keys & OAuth Client ID
   const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
-  const GNEWS_API_KEY = 'YOUR_GNEWS_API_KEY'; // Get free key at gnews.io
+  const GNEWS_API_KEY = 'YOUR_GNEWS_API_KEY';
 
   /* ---------- Helpers ---------- */
   const $  = (sel, root = document) => root.querySelector(sel);
@@ -1335,6 +1633,18 @@ body {
   const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const uid = () => Math.random().toString(36).slice(2, 9);
   const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  function iconSvg(id, extraStyle = '') {
+    return `<svg class="ui-icon" ${extraStyle ? `style="${extraStyle}"` : ''} viewBox="0 0 24 24"><use href="#${id}"/></svg>`;
+  }
+
+  function makeIconEl(id, extraStyle = '') {
+    const wrap = document.createElement('span');
+    wrap.style.display = 'inline-flex';
+    wrap.style.alignItems = 'center';
+    wrap.innerHTML = iconSvg(id, extraStyle);
+    return wrap.firstChild;
+  }
 
   function parseJwt(token) {
     try {
@@ -1364,7 +1674,7 @@ body {
 
   /* ---------- Lock State ---------- */
   const lockConfig = {
-    method: 'passcode',        // 'passcode' | 'pattern' | 'fingerprint'
+    method: 'passcode',
     passcode: '1234',
     pattern: ['1', '2', '3'],
     lockWholeApp: false,
@@ -1503,15 +1813,15 @@ body {
       unread: 0,
       isAdmin: true,
       messages: [
-        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Welcome to DabzChat 👋 I\'m Constant, the administrator.', time: '09:41' },
-        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Try sending a View-Once photo or video with the 👁️1 button!', time: '09:41' },
-        { from: 'me', text: 'Thanks! This looks amazing.', time: '09:42' }
+        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Welcome to DabzChat — I am Constant, the administrator.', time: '09:41' },
+        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Try sending a View-Once photo or video with the eye-1 button in the composer.', time: '09:41' },
+        { from: 'me', text: 'Thanks! This looks clean.', time: '09:42' }
       ],
       replies: [
-        'Appreciate it! 🙌',
+        'Appreciate it!',
         'Let me know if you need anything.',
         'Stay tuned — more features are coming.',
-        'Sounds good 👍'
+        'Sounds good.'
       ]
     },
     {
@@ -1525,9 +1835,9 @@ body {
       messages: [
         { from: 'them', text: 'Are we still on for tomorrow?', time: '08:12' },
         { from: 'me', text: 'Yes! 10am works for me.', time: '08:20' },
-        { from: 'them', text: 'Perfect. I\'ll bring the slides 📊', time: '08:21' }
+        { from: 'them', text: 'Perfect. I will bring the slides.', time: '08:21' }
       ],
-      replies: ['Got it, thanks!', 'Cool, see you then.', 'Let me double-check and get back to you.', 'Perfect 👌']
+      replies: ['Got it, thanks!', 'Cool, see you then.', 'Let me double-check and get back to you.', 'Perfect.']
     },
     {
       id: 'maya',
@@ -1538,10 +1848,10 @@ body {
       online: true,
       unread: 1,
       messages: [
-        { from: 'them', text: 'Sent you the playlist 🎧', time: 'Yesterday' },
-        { from: 'me', text: 'You\'re the best!', time: 'Yesterday' }
+        { from: 'them', text: 'Sent you the new playlist.', time: 'Yesterday' },
+        { from: 'me', text: 'Appreciate it, listening now.', time: 'Yesterday' }
       ],
-      replies: ['Haha 😄', 'Ooh nice, tell me more.', 'I\'ll send it over in a bit.', 'Yesss! 🙌']
+      replies: ['Nice!', 'Ooh nice, tell me more.', 'I will send it over in a bit.', 'Sounds great!']
     },
     {
       id: 'sam',
@@ -1552,10 +1862,10 @@ body {
       online: false,
       unread: 0,
       messages: [
-        { from: 'them', text: 'Deploy went through ✅', time: 'Mon' },
-        { from: 'me', text: 'Legend. Thanks Sam!', time: 'Mon' }
+        { from: 'them', text: 'Deploy went through cleanly.', time: 'Mon' },
+        { from: 'me', text: 'Nice work, thanks Sam.', time: 'Mon' }
       ],
-      replies: ['All good on my end.', 'Will do 👍', 'Let me know if anything breaks.', 'Nice work!']
+      replies: ['All good on my end.', 'Will do.', 'Let me know if anything breaks.', 'Nice work!']
     }
   ];
 
@@ -1577,11 +1887,11 @@ body {
         { name: 'Sarah Connor', handle: '@sarahc', role: 'Member', initials: 'SC', color: 'linear-gradient(135deg,#6c5ce7,#00d2ff)', online: true }
       ],
       messages: [
-        { from: 'them', sender: 'Alex Rivera', handle: '@alexrivera', text: 'Pushed the new build to staging 🚀', time: '09:10' },
-        { from: 'them', sender: 'Maya Chen', handle: '@mayachen', text: 'Testing it now — looks smooth so far!', time: '09:14' },
-        { from: 'me', text: 'Great work team 💪', time: '09:16' }
+        { from: 'them', sender: 'Alex Rivera', handle: '@alexrivera', text: 'Pushed the new build to staging.', time: '09:10' },
+        { from: 'them', sender: 'Maya Chen', handle: '@mayachen', text: 'Testing it now — looks smooth so far.', time: '09:14' },
+        { from: 'me', text: 'Great work team.', time: '09:16' }
       ],
-      replies: ['Merging now ✅', 'Found a tiny bug, fixing it.', 'Nice catch!', 'Ship it 🚢', 'Looks good to me.']
+      replies: ['Merging now.', 'Found a tiny bug, fixing it.', 'Nice catch!', 'Ship it.', 'Looks good to me.']
     },
     {
       id: 'g2',
@@ -1595,10 +1905,10 @@ body {
         { name: 'Maya Chen', handle: '@mayachen', role: 'Journalist', initials: 'MC', color: 'linear-gradient(135deg,#a29bfe,#fd79a8)', online: true }
       ],
       messages: [
-        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Big story breaking this afternoon — stay alert 📰', time: 'Yesterday' },
+        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Big story breaking this afternoon — stay alert.', time: 'Yesterday' },
         { from: 'me', text: 'On it. Draft coming in 20.', time: 'Yesterday' }
       ],
-      replies: ['Copy that.', 'Sending the source now.', 'Great coverage today 👏', 'Let\'s verify before publishing.']
+      replies: ['Copy that.', 'Sending the source now.', 'Great coverage today.', 'Let us verify before publishing.']
     },
     {
       id: 'g3',
@@ -1612,10 +1922,10 @@ body {
         { name: 'Constant Okoth Alpha', handle: '@constantalpha', role: 'Member', initials: 'CA', color: 'linear-gradient(135deg,#f7b731,#eb3b5a)', online: true }
       ],
       messages: [
-        { from: 'them', sender: 'Maya Chen', handle: '@mayachen', text: 'New playlist uploaded to the Music tab 🎵', time: 'Yesterday' },
-        { from: 'me', text: 'Listening now — fire 🔥', time: 'Yesterday' }
+        { from: 'them', sender: 'Maya Chen', handle: '@mayachen', text: 'New playlist uploaded to the Music tab.', time: 'Yesterday' },
+        { from: 'me', text: 'Listening now — solid tracks.', time: 'Yesterday' }
       ],
-      replies: ['This track is amazing 🎶', 'Adding it to my rotation.', 'What genre is this?', 'Absolute banger 🔥']
+      replies: ['This track is amazing.', 'Adding it to my rotation.', 'What genre is this?', 'Great mix.']
     }
   ];
 
@@ -1630,7 +1940,7 @@ body {
       initials: 'CA',
       color: 'linear-gradient(135deg,#f7b731,#eb3b5a)',
       time: 'Just now',
-      text: 'Welcome to DabzChat! Big things are coming 🚀',
+      text: 'Welcome to DabzChat! Big updates are rolling out.',
       bg: 'linear-gradient(135deg,#6c5ce7,#00d2ff)',
       isAdmin: true,
       seen: false,
@@ -1645,7 +1955,7 @@ body {
       initials: 'MC',
       color: 'linear-gradient(135deg,#a29bfe,#fd79a8)',
       time: '10 min ago',
-      text: 'Coffee & code ☕💻',
+      text: 'Morning coffee & UI polish.',
       bg: 'linear-gradient(135deg,#fd79a8,#a29bfe)',
       seen: false,
       likes: 12,
@@ -1659,7 +1969,7 @@ body {
       initials: 'AR',
       color: 'linear-gradient(135deg,#ff7675,#fdcb6e)',
       time: '32 min ago',
-      text: 'Sunset run 🌅🏃',
+      text: 'Evening run along the trail.',
       bg: 'linear-gradient(135deg,#ff7675,#fdcb6e)',
       seen: false,
       likes: 9,
@@ -1673,7 +1983,7 @@ body {
       initials: 'SO',
       color: 'linear-gradient(135deg,#0984e3,#74b9ff)',
       time: '1h ago',
-      text: 'Shipping day 🚢',
+      text: 'Shipping day.',
       bg: 'linear-gradient(135deg,#0984e3,#74b9ff)',
       seen: true,
       likes: 15,
@@ -1702,11 +2012,11 @@ body {
   ];
 
   const posts = [
-    { id: 'post1', pageId: 'p1', text: '🎉 DabzChat v2 is live! News, Groups, Status, Music and Pages — all in one place. Welcome aboard!', time: '1h ago', likes: 342, comments: [{ author: 'Sam Okafor', text: 'Clean UI and fast performance!', time: '40m ago' }], liked: false },
-    { id: 'post2', pageId: 'p3', text: 'Proud to lead DabzChat as administrator. Building a platform where conversation and community come together. 🚀', time: '3h ago', likes: 512, comments: [{ author: 'Maya Chen', text: 'Congrats Constant!', time: '2h ago' }], liked: false },
-    { id: 'post3', pageId: 'p2', text: 'Top 5 AI tools to watch this month — thread 🧵', time: '5h ago', likes: 198, comments: [], liked: false },
-    { id: 'post4', pageId: 'p4', text: 'BREAKING: Global markets close higher for a third straight session as inflation data surprises to the downside.', time: '6h ago', likes: 87, comments: [], liked: false },
-    { id: 'post5', pageId: 'p1', text: 'Tip: use the 👁️1 button in chat to send view-once photos and videos!', time: '8h ago', likes: 87, comments: [], liked: false }
+    { id: 'post1', pageId: 'p1', text: 'DabzChat v2 is live! News, Groups, Status, Music and Pages — all in one place. Welcome aboard.', time: '1h ago', likes: 342, comments: [{ author: 'Sam Okafor', text: 'Clean UI and fast performance!', time: '40m ago' }], liked: false },
+    { id: 'post2', pageId: 'p3', text: 'Proud to lead DabzChat as administrator. Building a platform where conversation and community come together.', time: '3h ago', likes: 512, comments: [{ author: 'Maya Chen', text: 'Congrats Constant!', time: '2h ago' }], liked: false },
+    { id: 'post3', pageId: 'p2', text: 'Top 5 AI tools to watch this month — full breakdown in the thread.', time: '5h ago', likes: 198, comments: [], liked: false },
+    { id: 'post4', pageId: 'p4', text: 'Global markets close higher for a third straight session as inflation data surprises to the downside.', time: '6h ago', likes: 87, comments: [], liked: false },
+    { id: 'post5', pageId: 'p1', text: 'Tip: use the view-once media button in chat to send ephemeral photos and videos.', time: '8h ago', likes: 87, comments: [], liked: false }
   ];
 
   /* =========================================================
@@ -1723,7 +2033,7 @@ body {
     callSeconds: 0,
     isMuted: false,
     isCamOn: false,
-    activeCommentTarget: null // { kind: 'post' | 'news' | 'status', id, region }
+    activeCommentTarget: null
   };
 
   /* ---------- DOM ---------- */
@@ -1780,7 +2090,7 @@ body {
   }
 
   /* =========================================================
-     REAL GOOGLE SIGN-IN (GOOGLE IDENTITY SERVICES)
+     GOOGLE SIGN-IN
      ========================================================= */
   function handleGoogleCredentialResponse(response) {
     const payload = parseJwt(response.credential);
@@ -1839,7 +2149,7 @@ body {
   }
 
   /* =========================================================
-     FINGERPRINT / PATTERN / PASSCODE LOCK SYSTEM
+     LOCK SYSTEM
      ========================================================= */
   function buildPatternGrid(containerId, onSelectNode) {
     const grid = $(containerId);
@@ -1919,8 +2229,10 @@ body {
     $('#unlockPasscodeArea').style.display = lockConfig.method === 'passcode' ? 'block' : 'none';
     $('#unlockPatternArea').style.display = lockConfig.method === 'pattern' ? 'block' : 'none';
     $('#unlockFingerprintArea').style.display = lockConfig.method === 'fingerprint' ? 'block' : 'none';
-    $('#unlockIcon').textContent =
-      lockConfig.method === 'fingerprint' ? '👆' : (lockConfig.method === 'pattern' ? '⠿' : '🔢');
+
+    const iconHref =
+      lockConfig.method === 'fingerprint' ? 'i-fingerprint' : (lockConfig.method === 'pattern' ? 'i-lock' : 'i-lock');
+    $('#unlockIcon').innerHTML = iconSvg(iconHref, '--icon-size:24px;');
 
     if (lockConfig.method === 'pattern') {
       buildPatternGrid('#unlockPatternGrid', (val, btn) => {
@@ -1996,7 +2308,7 @@ body {
 
     const tag = document.createElement('span');
     tag.className = 'news-tag';
-    tag.textContent = (kind === 'local' ? '📍 ' : '🌍 ') + article.tag;
+    tag.append(makeIconEl(kind === 'local' ? 'i-pin' : 'i-globe', '--icon-size:11px;'), document.createTextNode(article.tag));
 
     const h4 = document.createElement('h4');
     h4.textContent = article.title;
@@ -2018,7 +2330,7 @@ body {
     const likeBtn = document.createElement('button');
     likeBtn.type = 'button';
     likeBtn.className = article.liked ? 'liked' : '';
-    likeBtn.textContent = (article.liked ? '❤️' : '🤍') + ' ' + (article.likes || 0);
+    likeBtn.append(makeIconEl(article.liked ? 'i-heart-solid' : 'i-heart-outline', '--icon-size:14px;'), document.createTextNode(' ' + (article.likes || 0)));
     likeBtn.addEventListener('click', () => {
       article.liked = !article.liked;
       article.likes = (article.likes || 0) + (article.liked ? 1 : -1);
@@ -2028,7 +2340,7 @@ body {
     const commentBtn = document.createElement('button');
     commentBtn.type = 'button';
     const cCount = (article.comments && article.comments.length) || 0;
-    commentBtn.textContent = '💬 ' + cCount;
+    commentBtn.append(makeIconEl('i-comment', '--icon-size:14px;'), document.createTextNode(' ' + cCount));
     commentBtn.addEventListener('click', () => {
       openCommentsDrawer({ kind: 'news', id: article.id, region: state.region });
     });
@@ -2053,7 +2365,7 @@ body {
   }
 
   /* =========================================================
-     COMMENTS DRAWER (PAGES, NEWS, STATUS)
+     COMMENTS DRAWER
      ========================================================= */
   function resolveCommentTarget(target) {
     if (!target) return null;
@@ -2082,7 +2394,7 @@ body {
     if (!resolved) return;
 
     state.activeCommentTarget = target;
-    $('#commentsDrawerTitle').textContent = '💬 ' + resolved.title;
+    $('#commentsDrawerTitle').innerHTML = `${iconSvg('i-comment', '--icon-size:17px;color:var(--brand-2);')} <span>${escapeHtml(resolved.title)}</span>`;
     $('#commentsTargetPreview').textContent = resolved.preview;
 
     const list = $('#commentsList');
@@ -2183,14 +2495,14 @@ body {
       if (c.isAdmin) {
         const badge = document.createElement('span');
         badge.className = 'admin-mini';
-        badge.textContent = 'ADMIN';
+        badge.append(makeIconEl('i-crown', '--icon-size:10px;'), document.createTextNode('ADMIN'));
         nameContainer.appendChild(badge);
       }
 
       if (isLocked) {
         const lp = document.createElement('span');
         lp.className = 'lock-pill';
-        lp.textContent = '🔒 Locked';
+        lp.append(makeIconEl('i-lock', '--icon-size:10px;'), document.createTextNode('Locked'));
         nameContainer.appendChild(lp);
       }
 
@@ -2204,10 +2516,10 @@ body {
       if (isLocked) {
         preview.textContent = 'Locked chat — tap to unlock';
       } else if (last) {
-        const label = last.viewOnce ? '👁️1 View-Once Media' : last.text;
+        const label = last.viewOnce ? 'View-Once Media' : last.text;
         preview.textContent = (last.from === 'me' ? 'You: ' : '') + label;
       } else {
-        preview.textContent = 'Say hi 👋';
+        preview.textContent = 'Say hello';
       }
 
       meta.append(row, preview);
@@ -2262,8 +2574,7 @@ body {
       if (isLocked) {
         const lp = document.createElement('span');
         lp.className = 'lock-pill';
-        lp.style.marginLeft = '6px';
-        lp.textContent = '🔒 Locked';
+        lp.append(makeIconEl('i-lock', '--icon-size:10px;'), document.createTextNode('Locked'));
         h3.appendChild(lp);
       }
 
@@ -2277,7 +2588,7 @@ body {
       if (isLocked) {
         lastEl.textContent = 'Protected group chat';
       } else if (last) {
-        lastEl.textContent = (last.sender ? last.sender + ': ' : '') + (last.viewOnce ? '👁️1 View-Once Media' : last.text);
+        lastEl.textContent = (last.sender ? last.sender + ': ' : '') + (last.viewOnce ? 'View-Once Media' : last.text);
       }
 
       info.append(h3, members, lastEl);
@@ -2319,7 +2630,7 @@ body {
       if (m.role === 'Admin') {
         const bdg = document.createElement('span');
         bdg.className = 'admin-mini';
-        bdg.textContent = 'ADMIN';
+        bdg.append(makeIconEl('i-crown', '--icon-size:10px;'), document.createTextNode('ADMIN'));
         h4.appendChild(bdg);
       }
 
@@ -2352,9 +2663,9 @@ body {
         { name: currentUser.name, handle: currentUser.handle, role: 'Admin', initials: currentUser.initials, color: currentUser.color, online: true }
       ],
       messages: [
-        { from: 'them', sender: currentUser.name, handle: currentUser.handle, text: 'Group created by ' + currentUser.name + ' 👑', time: nowTime() }
+        { from: 'them', sender: currentUser.name, handle: currentUser.handle, text: 'Group created by ' + currentUser.name, time: nowTime() }
       ],
-      replies: ['Welcome everyone! 👋', 'Great to be here.', 'Let\'s get started 🚀', 'Hello all!']
+      replies: ['Welcome everyone!', 'Great to be here.', 'Let us get started.', 'Hello all!']
     };
 
     lockConfig.lockedChats[newGroup.id] = false;
@@ -2382,7 +2693,7 @@ body {
     const box = $('#viewOnceMediaBox');
     box.innerHTML = '';
 
-    $('#viewOnceTitle').textContent = msg.mediaType === 'video' ? '👁️1 View-Once Video' : '👁️1 View-Once Photo';
+    $('#viewOnceTitle').innerHTML = `${iconSvg('i-eye', '--icon-size:18px;color:var(--brand-2);')} ${msg.mediaType === 'video' ? 'View-Once Video' : 'View-Once Photo'}`;
     $('#viewOnceSubtitle').textContent = 'Opened once — will be destroyed on close.';
 
     if (msg.mediaType === 'video') {
@@ -2437,10 +2748,13 @@ body {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'view-once-chip' + (m.viewOnceOpened ? ' opened' : '');
-      chip.textContent = m.viewOnceOpened
-        ? '✓ Opened (View Once)'
-        : (m.mediaType === 'video' ? '👁️1 View-Once Video (Tap to view)' : '👁️1 View-Once Photo (Tap to view)');
-      if (!m.viewOnceOpened) {
+      if (m.viewOnceOpened) {
+        chip.append(makeIconEl('i-check', '--icon-size:14px;'), document.createTextNode('Opened (View Once)'));
+      } else {
+        chip.append(
+          makeIconEl('i-eye', '--icon-size:15px;'),
+          document.createTextNode(m.mediaType === 'video' ? 'View-Once Video (Tap to view)' : 'View-Once Photo (Tap to view)')
+        );
         chip.addEventListener('click', () => openViewOnceMedia(m));
       }
       bubble.appendChild(chip);
@@ -2519,7 +2833,7 @@ body {
     };
 
     if (lockConfig.lockedChats[id]) {
-      promptUnlock('chat_' + id, `🔒 ${conv.name} is Locked`, 'Authenticate to open this conversation', proceed);
+      promptUnlock('chat_' + id, `${conv.name} is Locked`, 'Authenticate to open this conversation', proceed);
     } else {
       proceed();
     }
@@ -2584,7 +2898,7 @@ body {
     if (typingEl) dom.messages.insertBefore(bubble, typingEl);
     else dom.messages.appendChild(bubble);
     scrollChat();
-    showToast(isVideo ? 'Sent View-Once Video (👁️1)' : 'Sent View-Once Photo (👁️1)');
+    showToast(isVideo ? 'Sent View-Once Video' : 'Sent View-Once Photo');
   }
 
   function simulateReply(conv) {
@@ -2596,7 +2910,7 @@ body {
       scrollChat();
 
       setTimeout(() => {
-        const pool = conv.replies && conv.replies.length ? conv.replies : ['👍'];
+        const pool = conv.replies && conv.replies.length ? conv.replies : ['Got it.'];
         const i = (conv._ri || 0) % pool.length;
         conv._ri = i + 1;
 
@@ -2653,8 +2967,8 @@ body {
     $('#callDuration').textContent = '00:00';
     state.isMuted = false;
     state.isCamOn = isVideo;
-    $('#muteBtn').textContent = '🎤';
-    $('#camBtn').textContent = isVideo ? '📷' : '📹';
+    $('#muteBtn').innerHTML = iconSvg('i-mic', '--icon-size:20px;');
+    $('#camBtn').innerHTML = iconSvg('i-camera', '--icon-size:20px;');
 
     overlay.classList.add('show');
 
@@ -2691,7 +3005,7 @@ body {
 
     const addRing = document.createElement('div');
     addRing.className = 'add-ring';
-    addRing.textContent = '+';
+    addRing.appendChild(makeIconEl('i-plus', '--icon-size:22px;'));
 
     const addLabel = document.createElement('small');
     addLabel.textContent = 'Add Status';
@@ -2744,7 +3058,7 @@ body {
       const likeBtn = document.createElement('button');
       likeBtn.type = 'button';
       likeBtn.className = s.liked ? 'liked' : '';
-      likeBtn.textContent = (s.liked ? '❤️' : '🤍') + ' ' + (s.likes || 0);
+      likeBtn.append(makeIconEl(s.liked ? 'i-heart-solid' : 'i-heart-outline', '--icon-size:14px;'), document.createTextNode(' ' + (s.likes || 0)));
       likeBtn.addEventListener('click', () => {
         s.liked = !s.liked;
         s.likes = (s.likes || 0) + (s.liked ? 1 : -1);
@@ -2753,7 +3067,7 @@ body {
 
       const commentBtn = document.createElement('button');
       commentBtn.type = 'button';
-      commentBtn.textContent = '💬 ' + s.comments.length;
+      commentBtn.append(makeIconEl('i-comment', '--icon-size:14px;'), document.createTextNode(' ' + s.comments.length));
       commentBtn.addEventListener('click', () => openCommentsDrawer({ kind: 'status', id: s.id }));
 
       bar.append(likeBtn, commentBtn);
@@ -2856,7 +3170,7 @@ body {
 
       const cover = document.createElement('div');
       cover.className = 'track-cover';
-      cover.textContent = '🎵';
+      cover.appendChild(makeIconEl('i-music-outline', '--icon-size:19px;'));
 
       const info = document.createElement('div');
       info.className = 'track-info';
@@ -2869,10 +3183,12 @@ body {
 
       info.append(h4, p);
 
+      const isActivePlaying = Boolean(state.currentTrack && state.currentTrack.id === t.id && state.isPlaying);
       const play = document.createElement('button');
       play.className = 'track-play';
       play.type = 'button';
-      play.textContent = (state.currentTrack && state.currentTrack.id === t.id && state.isPlaying) ? '❚❚' : '▶';
+      play.setAttribute('aria-label', isActivePlaying ? 'Pause track' : 'Play track');
+      play.appendChild(makeIconEl(isActivePlaying ? 'i-pause' : 'i-play', '--icon-size:14px;'));
       play.addEventListener('click', () => {
         if (state.currentTrack && state.currentTrack.id === t.id && state.isPlaying) {
           togglePlay();
@@ -2926,7 +3242,7 @@ body {
   }
 
   function updatePlayer() {
-    dom.playerToggle.textContent = state.isPlaying ? '❚❚' : '▶';
+    dom.playerToggle.innerHTML = iconSvg(state.isPlaying ? 'i-pause' : 'i-play', '--icon-size:16px;');
   }
 
   function handleUpload(files) {
@@ -3003,7 +3319,8 @@ body {
       if (page.verified) {
         const v = document.createElement('span');
         v.className = 'verified';
-        v.textContent = '✔';
+        v.title = 'Verified';
+        v.appendChild(makeIconEl('i-check', '--icon-size:13px;'));
         h4.appendChild(v);
       }
 
@@ -3030,7 +3347,7 @@ body {
       const likeBtn = document.createElement('button');
       likeBtn.type = 'button';
       likeBtn.className = post.liked ? 'liked' : '';
-      likeBtn.textContent = (post.liked ? '❤️' : '🤍') + ' ' + post.likes;
+      likeBtn.append(makeIconEl(post.liked ? 'i-heart-solid' : 'i-heart-outline', '--icon-size:14px;'), document.createTextNode(' ' + post.likes));
 
       likeBtn.addEventListener('click', () => {
         post.liked = !post.liked;
@@ -3040,7 +3357,7 @@ body {
 
       const commentBtn = document.createElement('button');
       commentBtn.type = 'button';
-      commentBtn.textContent = '💬 ' + post.comments.length;
+      commentBtn.append(makeIconEl('i-comment', '--icon-size:14px;'), document.createTextNode(' ' + post.comments.length));
       commentBtn.addEventListener('click', () => openCommentsDrawer({ kind: 'post', id: post.id }));
 
       actions.append(likeBtn, commentBtn);
@@ -3107,26 +3424,22 @@ body {
      EVENT WIRING
      ========================================================= */
   function wireEvents() {
-    // Tabs
     dom.tabbar.addEventListener('click', (e) => {
       const btn = e.target.closest('.tab');
       if (!btn) return;
       setView(btn.dataset.view);
     });
 
-    // Live News refresh
     $('#refreshNewsBtn').addEventListener('click', async () => {
       await fetchLiveNewsForRegion(state.region);
       renderNews();
       showToast('News feed updated');
     });
 
-    // Chat search
     $('#searchInput').addEventListener('input', (e) => {
       renderChatList(e.target.value);
     });
 
-    // Chat overlay
     dom.chatBack.addEventListener('click', closeConversation);
 
     document.addEventListener('keydown', (e) => {
@@ -3156,7 +3469,6 @@ body {
       dom.sendBtn.disabled = dom.chatInput.value.trim().length === 0;
     });
 
-    // View-Once image / video picker
     $('#viewOnceBtn').addEventListener('click', () => $('#viewOnceFileInput').click());
     $('#viewOnceFileInput').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
@@ -3164,7 +3476,6 @@ body {
       e.target.value = '';
     });
 
-    // Emoji
     const emojis = ['😀', '😂', '😍', '🔥', '👍', '🎉', '😎', '🙌', '💯', '❤️', '🚀', '✨'];
     $('#emojiBtn').addEventListener('click', () => {
       dom.chatInput.value += rand(emojis);
@@ -3172,7 +3483,6 @@ body {
       dom.sendBtn.disabled = false;
     });
 
-    // Comments drawer
     $('#closeCommentsDrawer').addEventListener('click', () => $('#commentsDrawer').classList.remove('show'));
     $('#commentsDrawer').addEventListener('click', (e) => {
       if (e.target.id === 'commentsDrawer') $('#commentsDrawer').classList.remove('show');
@@ -3198,7 +3508,6 @@ body {
       showToast('Comment posted');
     });
 
-    // Groups
     $('#createGroupBtn').addEventListener('click', createGroup);
     $('#chatHeaderInfo').addEventListener('click', () => {
       if (state.activeConv && state.activeConv.type === 'group') {
@@ -3211,29 +3520,26 @@ body {
       if (e.target.id === 'groupDrawer') $('#groupDrawer').classList.remove('show');
     });
 
-    // Calls
     $('#voiceCallBtn').addEventListener('click', () => startCall(false));
     $('#videoCallBtn').addEventListener('click', () => startCall(true));
     $('#endCallBtn').addEventListener('click', endCall);
     $('#muteBtn').addEventListener('click', () => {
       state.isMuted = !state.isMuted;
-      $('#muteBtn').textContent = state.isMuted ? '🔇' : '🎤';
+      $('#muteBtn').innerHTML = iconSvg(state.isMuted ? 'i-mic-off' : 'i-mic', '--icon-size:20px;');
       showToast(state.isMuted ? 'Microphone muted' : 'Microphone unmuted');
     });
     $('#camBtn').addEventListener('click', () => {
       state.isCamOn = !state.isCamOn;
-      $('#camBtn').textContent = state.isCamOn ? '📷' : '📹';
+      $('#camBtn').innerHTML = iconSvg('i-camera', '--icon-size:20px;');
       showToast(state.isCamOn ? 'Camera turned on' : 'Camera turned off');
     });
 
-    // Status
     $('#addStatusBtn').addEventListener('click', addStatus);
     $('#statusClose').addEventListener('click', closeStatus);
     $('#statusViewer').addEventListener('click', (e) => {
       if (e.target.id === 'statusViewer') closeStatus();
     });
 
-    // Music
     $('#musicUpload').addEventListener('change', (e) => {
       handleUpload(e.target.files);
       e.target.value = '';
@@ -3261,12 +3567,11 @@ body {
       dom.audio.currentTime = ratio * dom.audio.duration;
     });
 
-    // Profile modal
     $('#adminChip').addEventListener('click', () => {
       $('#modalAvatar').style.background = currentUser.color;
       $('#modalAvatar').textContent = currentUser.initials;
       $('#modalName').textContent = currentUser.name;
-      $('#modalRole').textContent = currentUser.isAdmin ? '👑 Administrator · ' + currentUser.handle : '👤 Member · ' + currentUser.handle;
+      $('#modalRole').innerHTML = `${iconSvg('i-crown')} <span>${currentUser.isAdmin ? 'Administrator · ' + escapeHtml(currentUser.handle) : 'Member · ' + escapeHtml(currentUser.handle)}</span>`;
       $('#modalDesc').textContent = 'Signed in as ' + currentUser.email + '. Managing chats, groups, status updates, music, pages and news feed.';
       $('#profileModal').classList.add('show');
     });
@@ -3277,7 +3582,6 @@ body {
       if (e.target.id === 'profileModal') $('#profileModal').classList.remove('show');
     });
 
-    // Landing / Login screen events
     $('#authBtnTop').addEventListener('click', () => {
       $('#landingScreen').classList.add('show');
       initGoogleSignIn();
@@ -3316,7 +3620,6 @@ body {
       showToast('Welcome, ' + name + ' (' + handle + ')');
     });
 
-    // Lock settings & unlock prompt wiring
     $('#openLockSettingsBtn').addEventListener('click', openLockSettings);
     $('#quickChatLockBtn').addEventListener('click', openLockSettings);
     $('#closeLockSettingsBtn').addEventListener('click', () => $('#lockSettingsModal').classList.remove('show'));
@@ -3343,7 +3646,7 @@ body {
     $('#lockNowBtn').addEventListener('click', () => {
       $('#lockSettingsModal').classList.remove('show');
       lockConfig.appCurrentlyLocked = true;
-      promptUnlock('whole_app', '🔒 DabzChat Locked', 'Unlock to resume your session', () => {
+      promptUnlock('whole_app', 'DabzChat Locked', 'Unlock to resume your session', () => {
         lockConfig.appCurrentlyLocked = false;
         showToast('Unlocked');
       });
@@ -3376,7 +3679,6 @@ body {
     $('#triggerFingerprintBtn').addEventListener('click', async () => {
       try {
         if (window.PublicKeyCredential && navigator.credentials && navigator.credentials.get) {
-          // Attempt WebAuthn if registered; otherwise use biometric verification flow
           showToast('Verifying fingerprint sensor…');
         }
       } catch (err) {}
