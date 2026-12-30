@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b0d12" />
-<title>DabzChat — News · Chats · Groups · Status · Music · Pages</title>
+<title>DabzChat — Chats · Groups · Status · Music · Pages</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 /* =========================================================
@@ -283,50 +283,6 @@ body {
 }
 .search input::placeholder { color: var(--muted); }
 
-/* ---------- News ---------- */
-.news-hero {
-  background:
-    radial-gradient(400px 200px at 100% 0%, rgba(0, 210, 255, .22), transparent 70%),
-    linear-gradient(135deg, #232b4d, #16202e);
-  border: 1px solid var(--line); border-radius: 18px;
-  padding: 18px; margin-bottom: 8px;
-}
-.news-hero h2 { font-size: 20px; margin-bottom: 6px; display: inline-flex; align-items: center; gap: 8px; }
-.news-hero p { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.news-hero .controls {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px;
-}
-.news-hero .controls label { font-size: 12px; color: var(--muted); font-weight: 600; }
-.news-hero select {
-  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
-  border-radius: 9px; padding: 7px 10px; font-size: 12.5px; font-family: inherit;
-  outline: none; cursor: pointer;
-}
-.news-hero select:focus { border-color: rgba(108, 92, 231, .7); }
-
-.news-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 680px) { .news-grid { grid-template-columns: 1fr 1fr; } }
-
-.news-card {
-  background: var(--panel-2); border: 1px solid var(--line);
-  border-radius: 16px; padding: 14px 16px;
-  transition: .2s; display: flex; flex-direction: column;
-}
-.news-card:hover { border-color: rgba(108, 92, 231, .5); transform: translateY(-2px); }
-.news-card-img {
-  width: 100%; height: 130px; object-fit: cover; border-radius: 11px;
-  margin-bottom: 10px; border: 1px solid var(--line);
-}
-.news-tag {
-  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
-  font-size: 9.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase;
-  color: #00d2ff; background: rgba(0, 210, 255, .12);
-  padding: 3px 8px; border-radius: 999px; margin-bottom: 9px;
-}
-.news-card h4 { font-size: 14.5px; line-height: 1.35; margin-bottom: 6px; cursor: pointer; }
-.news-card h4:hover { color: var(--brand-2); }
-.news-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; flex: 1; }
-.news-meta { font-size: 11px; color: var(--muted); margin-top: 11px; opacity: .85; }
 .card-social-bar {
   display: flex; align-items: center; gap: 16px;
   margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line);
@@ -916,16 +872,6 @@ body {
 <!-- ==================== SHARED SVG ICON SPRITE ==================== -->
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
   <defs>
-    <!-- News (outline & solid) -->
-    <g id="i-news-outline">
-      <path d="M4 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
-      <path d="M17 9h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>
-      <path d="M7.5 7.5h6M7.5 11.5h6M7.5 15.5h3.5"/>
-    </g>
-    <g id="i-news-solid" class="ui-icon--filled">
-      <path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-2V5a2 2 0 0 0-2-2H6Zm1.5 4h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1 0-1.5Zm0 3.5h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1 0-1.5Zm0 3.5h3.5a.75.75 0 0 1 0 1.5h-3.5a.75.75 0 0 1 0-1.5Z"/>
-    </g>
-
     <!-- Chats (outline & solid) -->
     <g id="i-chats-outline">
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
@@ -1073,7 +1019,7 @@ body {
       <img src="1795011984093.jpg" alt="DabzChat Logo" />
     </div>
     <h1>Dabz<span>Chat</span></h1>
-    <p>News · Chats · Groups · Status · Music · Pages</p>
+    <p>Chats · Groups · Status · Music · Pages</p>
     <div class="splash-bar">
       <div class="splash-bar-fill" id="splashBarFill"></div>
     </div>
@@ -1097,7 +1043,7 @@ body {
       </div>
       <div>
         <h2 style="font-size:19px;">Sign in to DabzChat</h2>
-        <p style="font-size:12px;color:var(--muted);">Real-time news, private chats, view-once media & lock protection</p>
+        <p style="font-size:12px;color:var(--muted);">Private chats, view-once media & lock protection</p>
       </div>
     </div>
 
@@ -1138,7 +1084,7 @@ body {
       </div>
       <div>
         <h1>Dabz<span>Chat</span></h1>
-        <small>News · Chats · Groups · Status · Music · Pages</small>
+        <small>Chats · Groups · Status · Music · Pages</small>
       </div>
     </div>
     <div class="user-chip-wrap">
@@ -1158,40 +1104,8 @@ body {
   <!-- ==================== CONTENT ==================== -->
   <main class="content">
 
-    <!-- ---------- NEWS ---------- -->
-    <section class="view active" id="view-news">
-      <div class="news-hero">
-        <h2>
-          <svg class="ui-icon" style="--icon-size:20px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-news-outline"/></svg>
-          Latest News Feed
-        </h2>
-        <p id="newsLocation">Detecting your region…</p>
-        <div class="controls">
-          <label for="regionSelect">Region:</label>
-          <select id="regionSelect"></select>
-          <button class="btn" style="padding:6px 11px;font-size:12px;" id="refreshNewsBtn" type="button">
-            <svg class="ui-icon" viewBox="0 0 24 24"><use href="#i-refresh"/></svg>
-            Refresh Live News
-          </button>
-          <span id="newsApiStatus" style="font-size:11.5px;color:var(--muted);">Live API ready</span>
-        </div>
-      </div>
-
-      <h3 class="section-title">
-        <svg class="ui-icon" style="--icon-size:14px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-pin"/></svg>
-        Local News
-      </h3>
-      <div class="news-grid" id="localNews"></div>
-
-      <h3 class="section-title">
-        <svg class="ui-icon" style="--icon-size:14px;color:var(--brand-2);" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
-        International News
-      </h3>
-      <div class="news-grid" id="intlNews"></div>
-    </section>
-
     <!-- ---------- CHATS ---------- -->
-    <section class="view view--flush" id="view-chats">
+    <section class="view view--flush active" id="view-chats">
       <div class="chats-pane">
         <div class="pane-header" style="padding:16px 18px 10px;">
           <div>
@@ -1316,14 +1230,7 @@ body {
 
   <!-- ==================== TAB BAR ==================== -->
   <nav class="tabbar" id="tabbar">
-    <button class="tab active" data-view="news" type="button">
-      <span class="tab-icon-wrap">
-        <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-news-outline"/></svg>
-        <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-news-solid"/></svg>
-      </span>
-      <small>News</small>
-    </button>
-    <button class="tab" data-view="chats" type="button">
+    <button class="tab active" data-view="chats" type="button">
       <span class="tab-icon-wrap">
         <svg class="ui-icon icon-outline" viewBox="0 0 24 24"><use href="#i-chats-outline"/></svg>
         <svg class="ui-icon icon-solid" viewBox="0 0 24 24"><use href="#i-chats-solid"/></svg>
@@ -1610,8 +1517,7 @@ body {
     </p>
     <p class="desc" id="modalDesc">
       Founder and lead administrator of DabzChat. Managing chats, groups,
-      status updates, music, pages and the news feed — keeping the community
-      connected and informed.
+      status updates, music and pages — keeping the community connected.
     </p>
     <button class="btn btn-primary" id="closeProfile" type="button">Close</button>
   </div>
@@ -1625,7 +1531,6 @@ body {
   'use strict';
 
   const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
-  const GNEWS_API_KEY = '__NEWS_API_KEY__';
 
   /* ---------- Helpers ---------- */
   const $  = (sel, root = document) => root.querySelector(sel);
@@ -1693,111 +1598,6 @@ body {
   let pendingUnlockAction = null;
   let tempConfigPattern = [...lockConfig.pattern];
   let currentUnlockPattern = [];
-
-  /* =========================================================
-     NEWS DATA & LIVE API
-     ========================================================= */
-  const REGIONS = ['Africa', 'Europe', 'Americas', 'Asia', 'Oceania'];
-  const REGION_COUNTRY_MAP = {
-    Africa: 'ke',
-    Europe: 'gb',
-    Americas: 'us',
-    Asia: 'jp',
-    Oceania: 'au'
-  };
-
-  const LOCAL_NEWS = {
-    Africa: [
-      { id: 'ln_af_1', title: 'Kenya expands digital public infrastructure across counties', summary: 'New citizen services roll out nationwide with faster verification and mobile access.', source: 'Nairobi Times', time: 'Just now', tag: 'Local', likes: 48, liked: false, comments: [{ author: 'Alex Rivera', text: 'Huge step forward for digital access!', time: '10m ago' }] },
-      { id: 'ln_af_2', title: 'AfCFTA cross-border trade accelerates in Q4', summary: 'Regional manufacturers report stronger exports and logistics corridors.', source: 'Africa Business', time: '1h ago', tag: 'Business', likes: 31, liked: false, comments: [] },
-      { id: 'ln_af_3', title: 'East & West African fintechs scale instant settlements', summary: 'New partnerships reduce transfer fees for small merchants and freelancers.', source: 'TechAfrica', time: '2h ago', tag: 'Tech', likes: 64, liked: false, comments: [] },
-      { id: 'ln_af_4', title: 'Conservation teams launch community reforestation drive', summary: 'Local volunteers plant indigenous trees ahead of seasonal rains.', source: 'Eco Daily', time: '3h ago', tag: 'Local', likes: 22, liked: false, comments: [] }
-    ],
-    Europe: [
-      { id: 'ln_eu_1', title: 'EU digital rules update strengthens user data controls', summary: 'New standards emphasize transparency and cross-border interoperability.', source: 'Brussels Post', time: '30m ago', tag: 'Policy', likes: 19, liked: false, comments: [] },
-      { id: 'ln_eu_2', title: 'High-speed rail corridor upgrades advance across Europe', summary: 'Commuters gain faster connections between major economic hubs.', source: 'Euro Transport', time: '1h ago', tag: 'Infrastructure', likes: 27, liked: false, comments: [] }
-    ],
-    Americas: [
-      { id: 'ln_am_1', title: 'Tech & clean energy investments drive Q4 momentum', summary: 'Analysts highlight strong demand in grid storage and cloud infrastructure.', source: 'Market Wire', time: '45m ago', tag: 'Economy', likes: 41, liked: false, comments: [] },
-      { id: 'ln_am_2', title: 'Urban transit modernization reaches new milestone', summary: 'Real-time arrival tracking and upgraded signaling roll out citywide.', source: 'Metro Dispatch', time: '2h ago', tag: 'Local', likes: 15, liked: false, comments: [] }
-    ],
-    Asia: [
-      { id: 'ln_as_1', title: 'Next-gen transit & robotics pilots expand in major cities', summary: 'Smart mobility and low-emission transport systems enter wider testing.', source: 'Asia Tech Wire', time: '1h ago', tag: 'Tech', likes: 53, liked: false, comments: [] },
-      { id: 'ln_as_2', title: 'Regional innovation hubs back AI and biotech founders', summary: 'New accelerator programs support early-stage research commercialization.', source: 'Pacific Business', time: '3h ago', tag: 'Business', likes: 29, liked: false, comments: [] }
-    ],
-    Oceania: [
-      { id: 'ln_oc_1', title: 'Renewable solar & wind zones expand grid capacity', summary: 'Utility operators connect new clean generation to regional networks.', source: 'Southern Herald', time: '1h ago', tag: 'Energy', likes: 24, liked: false, comments: [] },
-      { id: 'ln_oc_2', title: 'Coastal marine protection initiatives gain local backing', summary: 'Researchers and coastal communities track reef and wildlife recovery.', source: 'Oceanic Post', time: '2h ago', tag: 'Environment', likes: 33, liked: false, comments: [] }
-    ]
-  };
-
-  const INTL_NEWS = [
-    { id: 'in_1', title: 'Global markets respond to latest central bank & trade signals', summary: 'Investors monitor currency shifts, energy prices and quarterly earnings.', source: 'Global Wire', time: '25m ago', tag: 'Markets', likes: 72, liked: false, comments: [{ author: 'Maya Chen', text: 'Watching this closely this week.', time: '12m ago' }] },
-    { id: 'in_2', title: 'Clean energy & climate summit highlights grid modernization', summary: 'Nations focus on battery storage, grid resilience and emissions targets.', source: 'World Report', time: '1h ago', tag: 'World', likes: 59, liked: false, comments: [] },
-    { id: 'in_3', title: 'AI safety and open standards take center stage globally', summary: 'Developers and policymakers debate evaluation benchmarks and privacy.', source: 'Tech Chronicle', time: '2h ago', tag: 'Tech', likes: 88, liked: false, comments: [] },
-    { id: 'in_4', title: 'Space observatories share fresh deep-space imaging data', summary: 'Astronomers analyze high-resolution captures of distant star nurseries.', source: 'Cosmos News', time: '4h ago', tag: 'Science', likes: 94, liked: false, comments: [] }
-  ];
-
-  async function fetchLiveNewsForRegion(region) {
-    const statusEl = $('#newsApiStatus');
-    if (!GNEWS_API_KEY || GNEWS_API_KEY === '__NEWS_API_KEY__') {
-      statusEl.textContent = 'Using latest built-in feed (add NEWS_API_KEY secret for live GNews.io API)';
-      return;
-    }
-
-    statusEl.textContent = 'Fetching latest headlines…';
-    const country = REGION_COUNTRY_MAP[region] || 'ke';
-
-    try {
-      const [localRes, intlRes] = await Promise.all([
-        fetch(`https://gnews.io/api/v4/top-headlines?country=${encodeURIComponent(country)}&lang=en&max=4&apikey=${encodeURIComponent(GNEWS_API_KEY)}`),
-        fetch(`https://gnews.io/api/v4/top-headlines?category=world&lang=en&max=4&apikey=${encodeURIComponent(GNEWS_API_KEY)}`)
-      ]);
-
-      if (!localRes.ok || !intlRes.ok) throw new Error('API response not ok');
-
-      const localData = await localRes.json();
-      const intlData = await intlRes.json();
-
-      if (Array.isArray(localData.articles) && localData.articles.length) {
-        LOCAL_NEWS[region] = localData.articles.map((a, idx) => ({
-          id: `live_loc_${region}_${idx}`,
-          title: a.title || 'Headline',
-          summary: a.description || 'Latest headline from GNews.',
-          source: (a.source && a.source.name) || 'GNews',
-          time: a.publishedAt ? new Date(a.publishedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live',
-          tag: 'Live Local',
-          image: a.image || null,
-          url: a.url || null,
-          likes: 0,
-          liked: false,
-          comments: []
-        }));
-      }
-
-      if (Array.isArray(intlData.articles) && intlData.articles.length) {
-        intlData.articles.forEach((a, idx) => {
-          INTL_NEWS[idx] = {
-            id: `live_intl_${idx}`,
-            title: a.title || 'World Headline',
-            summary: a.description || 'Latest international report.',
-            source: (a.source && a.source.name) || 'GNews',
-            time: a.publishedAt ? new Date(a.publishedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Live',
-            tag: 'Live World',
-            image: a.image || null,
-            url: a.url || null,
-            likes: INTL_NEWS[idx] ? INTL_NEWS[idx].likes : 0,
-            liked: INTL_NEWS[idx] ? INTL_NEWS[idx].liked : false,
-            comments: INTL_NEWS[idx] ? INTL_NEWS[idx].comments : []
-          };
-        });
-      }
-
-      statusEl.textContent = 'Live GNews feed updated';
-    } catch (err) {
-      statusEl.textContent = 'Fallback latest feed active (live API unreachable or CORS restricted)';
-    }
-  }
 
   /* =========================================================
      CONTACTS (DMs)
@@ -1892,23 +1692,6 @@ body {
         { from: 'me', text: 'Great work team.', time: '09:16' }
       ],
       replies: ['Merging now.', 'Found a tiny bug, fixing it.', 'Nice catch!', 'Ship it.', 'Looks good to me.']
-    },
-    {
-      id: 'g2',
-      name: 'Newsroom',
-      handle: '@group_newsroom',
-      initials: 'NR',
-      color: 'linear-gradient(135deg,#0984e3,#74b9ff)',
-      membersList: [
-        { name: 'Constant Okoth Alpha', handle: '@constantalpha', role: 'Admin', initials: 'CA', color: 'linear-gradient(135deg,#f7b731,#eb3b5a)', online: true },
-        { name: 'Sam Okafor', handle: '@samokafor', role: 'Editor', initials: 'SO', color: 'linear-gradient(135deg,#0984e3,#74b9ff)', online: false },
-        { name: 'Maya Chen', handle: '@mayachen', role: 'Journalist', initials: 'MC', color: 'linear-gradient(135deg,#a29bfe,#fd79a8)', online: true }
-      ],
-      messages: [
-        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Big story breaking this afternoon — stay alert.', time: 'Yesterday' },
-        { from: 'me', text: 'On it. Draft coming in 20.', time: 'Yesterday' }
-      ],
-      replies: ['Copy that.', 'Sending the source now.', 'Great coverage today.', 'Let us verify before publishing.']
     },
     {
       id: 'g3',
@@ -2008,14 +1791,12 @@ body {
     { id: 'p1', name: 'Dabz Official', handle: '@dabzofficial', followers: 12400, color: 'linear-gradient(135deg,#6c5ce7,#00d2ff)', verified: true, following: true, isAdmin: false },
     { id: 'p2', name: 'Tech Daily', handle: '@techdaily', followers: 89200, color: 'linear-gradient(135deg,#0984e3,#74b9ff)', verified: true, following: false },
     { id: 'p3', name: 'Constant Okoth Alpha', handle: '@constantalpha', followers: 5100, color: 'linear-gradient(135deg,#f7b731,#eb3b5a)', verified: true, following: true, isAdmin: true },
-    { id: 'p4', name: 'World News Now', handle: '@worldnewsnow', followers: 203000, color: 'linear-gradient(135deg,#00b894,#00cec9)', verified: true, following: false }
   ];
 
   const posts = [
-    { id: 'post1', pageId: 'p1', text: 'DabzChat v2 is live! News, Groups, Status, Music and Pages — all in one place. Welcome aboard.', time: '1h ago', likes: 342, comments: [{ author: 'Sam Okafor', text: 'Clean UI and fast performance!', time: '40m ago' }], liked: false },
+    { id: 'post1', pageId: 'p1', text: 'DabzChat v2 is live! Groups, Status, Music and Pages — all in one place. Welcome aboard.', time: '1h ago', likes: 342, comments: [{ author: 'Sam Okafor', text: 'Clean UI and fast performance!', time: '40m ago' }], liked: false },
     { id: 'post2', pageId: 'p3', text: 'Proud to lead DabzChat as administrator. Building a platform where conversation and community come together.', time: '3h ago', likes: 512, comments: [{ author: 'Maya Chen', text: 'Congrats Constant!', time: '2h ago' }], liked: false },
     { id: 'post3', pageId: 'p2', text: 'Top 5 AI tools to watch this month — full breakdown in the thread.', time: '5h ago', likes: 198, comments: [], liked: false },
-    { id: 'post4', pageId: 'p4', text: 'Global markets close higher for a third straight session as inflation data surprises to the downside.', time: '6h ago', likes: 87, comments: [], liked: false },
     { id: 'post5', pageId: 'p1', text: 'Tip: use the view-once media button in chat to send ephemeral photos and videos.', time: '8h ago', likes: 87, comments: [], liked: false }
   ];
 
@@ -2023,8 +1804,7 @@ body {
      STATE
      ========================================================= */
   const state = {
-    region: 'Africa',
-    activeView: 'news',
+    activeView: 'chats',
     activeConv: null,
     currentTrack: null,
     isPlaying: false,
@@ -2263,108 +2043,6 @@ body {
   }
 
   /* =========================================================
-     NEWS & INTERACTIVE LIKES / COMMENTS
-     ========================================================= */
-  function detectRegion() {
-    let tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
-    if (/Africa|Nairobi|Lagos|Cairo|Johannesburg|Accra/i.test(tz)) return 'Africa';
-    if (/Europe|London|Paris|Berlin|Madrid|Rome|Moscow|Dublin|Lisbon/i.test(tz)) return 'Europe';
-    if (/America|New_York|Los_Angeles|Chicago|Toronto|Sao_Paulo|Bogota|Lima/i.test(tz)) return 'Americas';
-    if (/Asia|Tokyo|Shanghai|Kolkata|Dubai|Singapore|Hong_Kong|Seoul|Jakarta/i.test(tz)) return 'Asia';
-    if (/Australia|Pacific|Auckland|Sydney|Melbourne/i.test(tz)) return 'Oceania';
-    return 'Africa';
-  }
-
-  function buildRegionSelect() {
-    const sel = $('#regionSelect');
-    sel.innerHTML = '';
-    REGIONS.forEach(r => {
-      const o = document.createElement('option');
-      o.value = r;
-      o.textContent = r;
-      sel.appendChild(o);
-    });
-    sel.value = state.region;
-    sel.addEventListener('change', async (e) => {
-      state.region = e.target.value;
-      await fetchLiveNewsForRegion(state.region);
-      renderNews();
-    });
-  }
-
-  function newsCard(article, kind) {
-    const card = document.createElement('article');
-    card.className = 'news-card';
-
-    if (article.image) {
-      const img = document.createElement('img');
-      img.src = article.image;
-      img.alt = article.title;
-      img.className = 'news-card-img';
-      img.onerror = () => img.remove();
-      card.appendChild(img);
-    }
-
-    const tag = document.createElement('span');
-    tag.className = 'news-tag';
-    tag.append(makeIconEl(kind === 'local' ? 'i-pin' : 'i-globe', '--icon-size:11px;'), document.createTextNode(article.tag));
-
-    const h4 = document.createElement('h4');
-    h4.textContent = article.title;
-    h4.addEventListener('click', () => {
-      if (article.url) window.open(article.url, '_blank', 'noopener,noreferrer');
-      else showToast('Article: ' + article.title);
-    });
-
-    const p = document.createElement('p');
-    p.textContent = article.summary;
-
-    const meta = document.createElement('div');
-    meta.className = 'news-meta';
-    meta.textContent = article.source + ' · ' + article.time;
-
-    const social = document.createElement('div');
-    social.className = 'card-social-bar';
-
-    const likeBtn = document.createElement('button');
-    likeBtn.type = 'button';
-    likeBtn.className = article.liked ? 'liked' : '';
-    likeBtn.append(makeIconEl(article.liked ? 'i-heart-solid' : 'i-heart-outline', '--icon-size:14px;'), document.createTextNode(' ' + (article.likes || 0)));
-    likeBtn.addEventListener('click', () => {
-      article.liked = !article.liked;
-      article.likes = (article.likes || 0) + (article.liked ? 1 : -1);
-      renderNews();
-    });
-
-    const commentBtn = document.createElement('button');
-    commentBtn.type = 'button';
-    const cCount = (article.comments && article.comments.length) || 0;
-    commentBtn.append(makeIconEl('i-comment', '--icon-size:14px;'), document.createTextNode(' ' + cCount));
-    commentBtn.addEventListener('click', () => {
-      openCommentsDrawer({ kind: 'news', id: article.id, region: state.region });
-    });
-
-    social.append(likeBtn, commentBtn);
-    card.append(tag, h4, p, meta, social);
-    return card;
-  }
-
-  function renderNews() {
-    const region = state.region;
-    $('#newsLocation').textContent =
-      'Showing latest news for ' + region + ' — tailored to your selected region.';
-
-    const localEl = $('#localNews');
-    const intlEl = $('#intlNews');
-    localEl.innerHTML = '';
-    intlEl.innerHTML = '';
-
-    (LOCAL_NEWS[region] || LOCAL_NEWS.Africa).forEach(a => localEl.appendChild(newsCard(a, 'local')));
-    INTL_NEWS.forEach(a => intlEl.appendChild(newsCard(a, 'intl')));
-  }
-
-  /* =========================================================
      COMMENTS DRAWER
      ========================================================= */
   function resolveCommentTarget(target) {
@@ -2372,13 +2050,6 @@ body {
     if (target.kind === 'post') {
       const post = posts.find(p => p.id === target.id);
       return post ? { title: 'Post Comments', preview: post.text, comments: post.comments } : null;
-    }
-    if (target.kind === 'news') {
-      const pool = [...(LOCAL_NEWS[target.region] || []), ...INTL_NEWS];
-      const art = pool.find(a => a.id === target.id);
-      if (!art) return null;
-      if (!Array.isArray(art.comments)) art.comments = [];
-      return { title: 'News Comments', preview: art.title, comments: art.comments };
     }
     if (target.kind === 'status') {
       const st = statuses.find(s => s.id === target.id);
@@ -3398,7 +3069,6 @@ body {
     if (name === 'status') renderStatuses();
     if (name === 'music') renderTracks();
     if (name === 'pages') renderPages();
-    if (name === 'news') renderNews();
   }
 
   /* =========================================================
@@ -3428,12 +3098,6 @@ body {
       const btn = e.target.closest('.tab');
       if (!btn) return;
       setView(btn.dataset.view);
-    });
-
-    $('#refreshNewsBtn').addEventListener('click', async () => {
-      await fetchLiveNewsForRegion(state.region);
-      renderNews();
-      showToast('News feed updated');
     });
 
     $('#searchInput').addEventListener('input', (e) => {
@@ -3503,7 +3167,6 @@ body {
       input.value = '';
       openCommentsDrawer(state.activeCommentTarget);
       renderPages();
-      renderNews();
       renderStatuses();
       showToast('Comment posted');
     });
@@ -3572,7 +3235,7 @@ body {
       $('#modalAvatar').textContent = currentUser.initials;
       $('#modalName').textContent = currentUser.name;
       $('#modalRole').innerHTML = `${iconSvg('i-crown')} <span>${currentUser.isAdmin ? 'Administrator · ' + escapeHtml(currentUser.handle) : 'Member · ' + escapeHtml(currentUser.handle)}</span>`;
-      $('#modalDesc').textContent = 'Signed in as ' + currentUser.email + '. Managing chats, groups, status updates, music, pages and news feed.';
+      $('#modalDesc').textContent = 'Signed in as ' + currentUser.email + '. Managing chats, groups, status updates, music and pages.';
       $('#profileModal').classList.add('show');
     });
     $('#closeProfile').addEventListener('click', () => {
@@ -3700,17 +3363,13 @@ body {
      INIT
      ========================================================= */
   async function init() {
-    state.region = detectRegion();
-    buildRegionSelect();
     wireEvents();
-    await fetchLiveNewsForRegion(state.region);
-    renderNews();
     renderChatList('');
     renderGroups();
     renderStatuses();
     renderTracks();
     renderPages();
-    setView('news');
+    setView('chats');
     runSplashScreen();
   }
 
