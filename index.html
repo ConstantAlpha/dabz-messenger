@@ -1625,7 +1625,7 @@ body {
   'use strict';
 
   const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
-  const GNEWS_API_KEY = 'YOUR_GNEWS_API_KEY';
+  const GNEWS_API_KEY = '__NEWS_API_KEY__';
 
   /* ---------- Helpers ---------- */
   const $  = (sel, root = document) => root.querySelector(sel);
@@ -1740,7 +1740,7 @@ body {
 
   async function fetchLiveNewsForRegion(region) {
     const statusEl = $('#newsApiStatus');
-    if (!GNEWS_API_KEY || GNEWS_API_KEY === 'YOUR_GNEWS_API_KEY') {
+    if (!GNEWS_API_KEY || GNEWS_API_KEY === '__NEWS_API_KEY__') {
       statusEl.textContent = 'Using latest built-in feed (add GNEWS_API_KEY for live GNews.io API)';
       return;
     }
