@@ -1,4 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
 import {
   getFirestore, collection, addDoc, onSnapshot, query, orderBy,
   deleteDoc, doc, getDocs, getDoc, setDoc, updateDoc,
@@ -16,9 +17,11 @@ const firebaseConfig = {
   projectId: "dabz-6c525",
   storageBucket: "dabz-6c525.firebasestorage.app",
   messagingSenderId: "1075617125423",
-  appId: "1:1075617125423:web:e484dc36b9dc18d26a62da"
+  appId: "1:1075617125423:web:f371f27142f51e056a62da",
+  measurementId: "G-PPRMVG25X2"
 };
 const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
