@@ -1741,7 +1741,7 @@ body {
   async function fetchLiveNewsForRegion(region) {
     const statusEl = $('#newsApiStatus');
     if (!GNEWS_API_KEY || GNEWS_API_KEY === '__NEWS_API_KEY__') {
-      statusEl.textContent = 'Using latest built-in feed (add GNEWS_API_KEY for live GNews.io API)';
+      statusEl.textContent = 'Using latest built-in feed (add NEWS_API_KEY secret for live GNews.io API)';
       return;
     }
 
