@@ -1584,15 +1584,7 @@ body {
     pattern: ['1', '2', '3'],
     lockWholeApp: false,
     appCurrentlyLocked: false,
-    lockedChats: {
-      admin: false,
-      alex: false,
-      maya: false,
-      sam: false,
-      g1: false,
-      g2: false,
-      g3: false
-    }
+    lockedChats: {}
   };
 
   let pendingUnlockAction = null;
@@ -1602,178 +1594,17 @@ body {
   /* =========================================================
      CONTACTS (DMs)
      ========================================================= */
-  const contacts = [
-    {
-      id: 'admin',
-      name: 'Constant Okoth Alpha',
-      handle: '@constantalpha',
-      initials: 'CA',
-      color: 'linear-gradient(135deg,#f7b731,#eb3b5a)',
-      online: true,
-      unread: 0,
-      isAdmin: true,
-      messages: [
-        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Welcome to DabzChat — I am Constant, the administrator.', time: '09:41' },
-        { from: 'them', sender: 'Constant Okoth Alpha', handle: '@constantalpha', text: 'Try sending a View-Once photo or video with the eye-1 button in the composer.', time: '09:41' },
-        { from: 'me', text: 'Thanks! This looks clean.', time: '09:42' }
-      ],
-      replies: [
-        'Appreciate it!',
-        'Let me know if you need anything.',
-        'Stay tuned — more features are coming.',
-        'Sounds good.'
-      ]
-    },
-    {
-      id: 'alex',
-      name: 'Alex Rivera',
-      handle: '@alexrivera',
-      initials: 'AR',
-      color: 'linear-gradient(135deg,#ff7675,#fdcb6e)',
-      online: true,
-      unread: 2,
-      messages: [
-        { from: 'them', text: 'Are we still on for tomorrow?', time: '08:12' },
-        { from: 'me', text: 'Yes! 10am works for me.', time: '08:20' },
-        { from: 'them', text: 'Perfect. I will bring the slides.', time: '08:21' }
-      ],
-      replies: ['Got it, thanks!', 'Cool, see you then.', 'Let me double-check and get back to you.', 'Perfect.']
-    },
-    {
-      id: 'maya',
-      name: 'Maya Chen',
-      handle: '@mayachen',
-      initials: 'MC',
-      color: 'linear-gradient(135deg,#a29bfe,#fd79a8)',
-      online: true,
-      unread: 1,
-      messages: [
-        { from: 'them', text: 'Sent you the new playlist.', time: 'Yesterday' },
-        { from: 'me', text: 'Appreciate it, listening now.', time: 'Yesterday' }
-      ],
-      replies: ['Nice!', 'Ooh nice, tell me more.', 'I will send it over in a bit.', 'Sounds great!']
-    },
-    {
-      id: 'sam',
-      name: 'Sam Okafor',
-      handle: '@samokafor',
-      initials: 'SO',
-      color: 'linear-gradient(135deg,#0984e3,#74b9ff)',
-      online: false,
-      unread: 0,
-      messages: [
-        { from: 'them', text: 'Deploy went through cleanly.', time: 'Mon' },
-        { from: 'me', text: 'Nice work, thanks Sam.', time: 'Mon' }
-      ],
-      replies: ['All good on my end.', 'Will do.', 'Let me know if anything breaks.', 'Nice work!']
-    }
-  ];
+  const contacts = [];
 
   /* =========================================================
      GROUPS & MEMBERS
      ========================================================= */
-  const groups = [
-    {
-      id: 'g1',
-      name: 'Dabz Devs',
-      handle: '@group_dabzdevs',
-      initials: 'DD',
-      color: 'linear-gradient(135deg,#00b894,#00cec9)',
-      membersList: [
-        { name: 'Constant Okoth Alpha', handle: '@constantalpha', role: 'Admin', initials: 'CA', color: 'linear-gradient(135deg,#f7b731,#eb3b5a)', online: true },
-        { name: 'Alex Rivera', handle: '@alexrivera', role: 'Moderator', initials: 'AR', color: 'linear-gradient(135deg,#ff7675,#fdcb6e)', online: true },
-        { name: 'Maya Chen', handle: '@mayachen', role: 'Member', initials: 'MC', color: 'linear-gradient(135deg,#a29bfe,#fd79a8)', online: true },
-        { name: 'Sam Okafor', handle: '@samokafor', role: 'Member', initials: 'SO', color: 'linear-gradient(135deg,#0984e3,#74b9ff)', online: false },
-        { name: 'Sarah Connor', handle: '@sarahc', role: 'Member', initials: 'SC', color: 'linear-gradient(135deg,#6c5ce7,#00d2ff)', online: true }
-      ],
-      messages: [
-        { from: 'them', sender: 'Alex Rivera', handle: '@alexrivera', text: 'Pushed the new build to staging.', time: '09:10' },
-        { from: 'them', sender: 'Maya Chen', handle: '@mayachen', text: 'Testing it now — looks smooth so far.', time: '09:14' },
-        { from: 'me', text: 'Great work team.', time: '09:16' }
-      ],
-      replies: ['Merging now.', 'Found a tiny bug, fixing it.', 'Nice catch!', 'Ship it.', 'Looks good to me.']
-    },
-    {
-      id: 'g3',
-      name: 'Music Lovers',
-      handle: '@group_musiclovers',
-      initials: 'ML',
-      color: 'linear-gradient(135deg,#a29bfe,#fd79a8)',
-      membersList: [
-        { name: 'Maya Chen', handle: '@mayachen', role: 'Admin', initials: 'MC', color: 'linear-gradient(135deg,#a29bfe,#fd79a8)', online: true },
-        { name: 'Alex Rivera', handle: '@alexrivera', role: 'Member', initials: 'AR', color: 'linear-gradient(135deg,#ff7675,#fdcb6e)', online: true },
-        { name: 'Constant Okoth Alpha', handle: '@constantalpha', role: 'Member', initials: 'CA', color: 'linear-gradient(135deg,#f7b731,#eb3b5a)', online: true }
-      ],
-      messages: [
-        { from: 'them', sender: 'Maya Chen', handle: '@mayachen', text: 'New playlist uploaded to the Music tab.', time: 'Yesterday' },
-        { from: 'me', text: 'Listening now — solid tracks.', time: 'Yesterday' }
-      ],
-      replies: ['This track is amazing.', 'Adding it to my rotation.', 'What genre is this?', 'Great mix.']
-    }
-  ];
+  const groups = [];
 
   /* =========================================================
      STATUS UPDATES
      ========================================================= */
-  const statuses = [
-    {
-      id: 'st1',
-      author: 'Constant Okoth Alpha',
-      handle: '@constantalpha',
-      initials: 'CA',
-      color: 'linear-gradient(135deg,#f7b731,#eb3b5a)',
-      time: 'Just now',
-      text: 'Welcome to DabzChat! Big updates are rolling out.',
-      bg: 'linear-gradient(135deg,#6c5ce7,#00d2ff)',
-      isAdmin: true,
-      seen: false,
-      likes: 18,
-      liked: false,
-      comments: [{ author: 'Alex Rivera', text: 'Excited for v2!', time: '5m ago' }]
-    },
-    {
-      id: 'st2',
-      author: 'Maya Chen',
-      handle: '@mayachen',
-      initials: 'MC',
-      color: 'linear-gradient(135deg,#a29bfe,#fd79a8)',
-      time: '10 min ago',
-      text: 'Morning coffee & UI polish.',
-      bg: 'linear-gradient(135deg,#fd79a8,#a29bfe)',
-      seen: false,
-      likes: 12,
-      liked: false,
-      comments: []
-    },
-    {
-      id: 'st3',
-      author: 'Alex Rivera',
-      handle: '@alexrivera',
-      initials: 'AR',
-      color: 'linear-gradient(135deg,#ff7675,#fdcb6e)',
-      time: '32 min ago',
-      text: 'Evening run along the trail.',
-      bg: 'linear-gradient(135deg,#ff7675,#fdcb6e)',
-      seen: false,
-      likes: 9,
-      liked: false,
-      comments: []
-    },
-    {
-      id: 'st4',
-      author: 'Sam Okafor',
-      handle: '@samokafor',
-      initials: 'SO',
-      color: 'linear-gradient(135deg,#0984e3,#74b9ff)',
-      time: '1h ago',
-      text: 'Shipping day.',
-      bg: 'linear-gradient(135deg,#0984e3,#74b9ff)',
-      seen: true,
-      likes: 15,
-      liked: false,
-      comments: []
-    }
-  ];
+  const statuses = [];
 
   /* =========================================================
      MUSIC
@@ -1787,18 +1618,8 @@ body {
   /* =========================================================
      PAGES
      ========================================================= */
-  const pages = [
-    { id: 'p1', name: 'Dabz Official', handle: '@dabzofficial', followers: 12400, color: 'linear-gradient(135deg,#6c5ce7,#00d2ff)', verified: true, following: true, isAdmin: false },
-    { id: 'p2', name: 'Tech Daily', handle: '@techdaily', followers: 89200, color: 'linear-gradient(135deg,#0984e3,#74b9ff)', verified: true, following: false },
-    { id: 'p3', name: 'Constant Okoth Alpha', handle: '@constantalpha', followers: 5100, color: 'linear-gradient(135deg,#f7b731,#eb3b5a)', verified: true, following: true, isAdmin: true },
-  ];
-
-  const posts = [
-    { id: 'post1', pageId: 'p1', text: 'DabzChat v2 is live! Groups, Status, Music and Pages — all in one place. Welcome aboard.', time: '1h ago', likes: 342, comments: [{ author: 'Sam Okafor', text: 'Clean UI and fast performance!', time: '40m ago' }], liked: false },
-    { id: 'post2', pageId: 'p3', text: 'Proud to lead DabzChat as administrator. Building a platform where conversation and community come together.', time: '3h ago', likes: 512, comments: [{ author: 'Maya Chen', text: 'Congrats Constant!', time: '2h ago' }], liked: false },
-    { id: 'post3', pageId: 'p2', text: 'Top 5 AI tools to watch this month — full breakdown in the thread.', time: '5h ago', likes: 198, comments: [], liked: false },
-    { id: 'post5', pageId: 'p1', text: 'Tip: use the view-once media button in chat to send ephemeral photos and videos.', time: '8h ago', likes: 87, comments: [], liked: false }
-  ];
+  const pages = [];
+  const posts = [];
 
   /* =========================================================
      STATE
